@@ -515,12 +515,13 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // 日付とクラス一覧が変わったときだけ読み直す。
+    // ここで参照している applyTemplateCellSlotCounts などは毎レンダー作り直されるが、
+    // 依存に入れると読み込みが延々と走るため、意図的に除いている。
   }, [focusDate, classrooms]);
 
   return {
     rows,
-    assignments,
     assignmentMap,
     scheduleTimeSlots,
     dailyChildCounts,
@@ -529,7 +530,6 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
     isSaving,
     saveMessage,
     hasPublishedSchedule,
-    hasExistingRoster,
 
     updateTodayChildCount,
     resetTodayChildCount,
