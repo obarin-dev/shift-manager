@@ -194,7 +194,6 @@ model Staff {
   employment_type             EmploymentType?
   job_type                    JobType?
   has_nursery_teacher_license Boolean          @default(false)
-  capable_class_ids           String[]         @default([])
   staff_login_id              String?
   work_availability_start     DateTime?        @db.Time
   work_availability_end       DateTime?        @db.Time

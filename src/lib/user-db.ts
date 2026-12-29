@@ -106,7 +106,6 @@ export async function createUserInTx(
       password_hash: data.passwordHash,
       role: data.role,
       is_active: true,
-      capable_class_ids: [],
     },
     select: { id: true, nursery_id: true, email: true },
   }) as Promise<{ id: string; nursery_id: string; email: string }>;

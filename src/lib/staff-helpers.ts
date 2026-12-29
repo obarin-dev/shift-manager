@@ -78,7 +78,6 @@ export type StaffMember = {
   first_name: string;
   role: string | null;
   roleLabel: string;
-  capable_class_ids: string[];
   employment_type: EmploymentType | null;
   job_type: JobType | null;
   has_nursery_teacher_license: boolean;

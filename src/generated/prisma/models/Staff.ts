@@ -85,7 +85,6 @@ export type StaffCountAggregateOutputType = {
   employment_type: number
   job_type: number
   has_nursery_teacher_license: number
-  capable_class_ids: number
   staff_login_id: number
   work_availability_start: number
   work_availability_end: number
@@ -163,7 +162,6 @@ export type StaffCountAggregateInputType = {
   employment_type?: true
   job_type?: true
   has_nursery_teacher_license?: true
-  capable_class_ids?: true
   staff_login_id?: true
   work_availability_start?: true
   work_availability_end?: true
@@ -262,7 +260,6 @@ export type StaffGroupByOutputType = {
   employment_type: $Enums.EmploymentType | null
   job_type: $Enums.JobType | null
   has_nursery_teacher_license: boolean
-  capable_class_ids: string[]
   staff_login_id: string | null
   work_availability_start: Date | null
   work_availability_end: Date | null
@@ -309,7 +306,6 @@ export type StaffWhereInput = {
   employment_type?: Prisma.EnumEmploymentTypeNullableFilter<"Staff"> | $Enums.EmploymentType | null
   job_type?: Prisma.EnumJobTypeNullableFilter<"Staff"> | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFilter<"Staff"> | boolean
-  capable_class_ids?: Prisma.StringNullableListFilter<"Staff">
   staff_login_id?: Prisma.StringNullableFilter<"Staff"> | string | null
   work_availability_start?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
   work_availability_end?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
@@ -341,7 +337,6 @@ export type StaffOrderByWithRelationInput = {
   employment_type?: Prisma.SortOrderInput | Prisma.SortOrder
   job_type?: Prisma.SortOrderInput | Prisma.SortOrder
   has_nursery_teacher_license?: Prisma.SortOrder
-  capable_class_ids?: Prisma.SortOrder
   staff_login_id?: Prisma.SortOrderInput | Prisma.SortOrder
   work_availability_start?: Prisma.SortOrderInput | Prisma.SortOrder
   work_availability_end?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -378,7 +373,6 @@ export type StaffWhereUniqueInput = Prisma.AtLeast<{
   employment_type?: Prisma.EnumEmploymentTypeNullableFilter<"Staff"> | $Enums.EmploymentType | null
   job_type?: Prisma.EnumJobTypeNullableFilter<"Staff"> | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFilter<"Staff"> | boolean
-  capable_class_ids?: Prisma.StringNullableListFilter<"Staff">
   staff_login_id?: Prisma.StringNullableFilter<"Staff"> | string | null
   work_availability_start?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
   work_availability_end?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
@@ -410,7 +404,6 @@ export type StaffOrderByWithAggregationInput = {
   employment_type?: Prisma.SortOrderInput | Prisma.SortOrder
   job_type?: Prisma.SortOrderInput | Prisma.SortOrder
   has_nursery_teacher_license?: Prisma.SortOrder
-  capable_class_ids?: Prisma.SortOrder
   staff_login_id?: Prisma.SortOrderInput | Prisma.SortOrder
   work_availability_start?: Prisma.SortOrderInput | Prisma.SortOrder
   work_availability_end?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -442,7 +435,6 @@ export type StaffScalarWhereWithAggregatesInput = {
   employment_type?: Prisma.EnumEmploymentTypeNullableWithAggregatesFilter<"Staff"> | $Enums.EmploymentType | null
   job_type?: Prisma.EnumJobTypeNullableWithAggregatesFilter<"Staff"> | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolWithAggregatesFilter<"Staff"> | boolean
-  capable_class_ids?: Prisma.StringNullableListFilter<"Staff">
   staff_login_id?: Prisma.StringNullableWithAggregatesFilter<"Staff"> | string | null
   work_availability_start?: Prisma.DateTimeNullableWithAggregatesFilter<"Staff"> | Date | string | null
   work_availability_end?: Prisma.DateTimeNullableWithAggregatesFilter<"Staff"> | Date | string | null
@@ -467,7 +459,6 @@ export type StaffCreateInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -499,7 +490,6 @@ export type StaffUncheckedCreateInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -529,7 +519,6 @@ export type StaffUpdateInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -561,7 +550,6 @@ export type StaffUncheckedUpdateInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -592,7 +580,6 @@ export type StaffCreateManyInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -617,7 +604,6 @@ export type StaffUpdateManyMutationInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -643,7 +629,6 @@ export type StaffUncheckedUpdateManyInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -673,14 +658,6 @@ export type StaffScalarRelationFilter = {
   isNot?: Prisma.StaffWhereInput
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type StaffNursery_idStaff_login_idCompoundUniqueInput = {
   nursery_id: string
   staff_login_id: string
@@ -702,7 +679,6 @@ export type StaffCountOrderByAggregateInput = {
   employment_type?: Prisma.SortOrder
   job_type?: Prisma.SortOrder
   has_nursery_teacher_license?: Prisma.SortOrder
-  capable_class_ids?: Prisma.SortOrder
   staff_login_id?: Prisma.SortOrder
   work_availability_start?: Prisma.SortOrder
   work_availability_end?: Prisma.SortOrder
@@ -828,21 +804,12 @@ export type StaffUpdateOneRequiredWithoutClassroom_staffsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUpdateToOneWithWhereWithoutClassroom_staffsInput, Prisma.StaffUpdateWithoutClassroom_staffsInput>, Prisma.StaffUncheckedUpdateWithoutClassroom_staffsInput>
 }
 
-export type StaffCreatecapable_class_idsInput = {
-  set: string[]
-}
-
 export type NullableEnumEmploymentTypeFieldUpdateOperationsInput = {
   set?: $Enums.EmploymentType | null
 }
 
 export type NullableEnumJobTypeFieldUpdateOperationsInput = {
   set?: $Enums.JobType | null
-}
-
-export type StaffUpdatecapable_class_idsInput = {
-  set?: string[]
-  push?: string | string[]
 }
 
 export type NullableEnumUserRoleFieldUpdateOperationsInput = {
@@ -917,7 +884,6 @@ export type StaffCreateWithoutNurseryInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -947,7 +913,6 @@ export type StaffUncheckedCreateWithoutNurseryInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1007,7 +972,6 @@ export type StaffScalarWhereInput = {
   employment_type?: Prisma.EnumEmploymentTypeNullableFilter<"Staff"> | $Enums.EmploymentType | null
   job_type?: Prisma.EnumJobTypeNullableFilter<"Staff"> | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFilter<"Staff"> | boolean
-  capable_class_ids?: Prisma.StringNullableListFilter<"Staff">
   staff_login_id?: Prisma.StringNullableFilter<"Staff"> | string | null
   work_availability_start?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
   work_availability_end?: Prisma.DateTimeNullableFilter<"Staff"> | Date | string | null
@@ -1032,7 +996,6 @@ export type StaffCreateWithoutClassroom_staffsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1063,7 +1026,6 @@ export type StaffUncheckedCreateWithoutClassroom_staffsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1108,7 +1070,6 @@ export type StaffUpdateWithoutClassroom_staffsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1139,7 +1100,6 @@ export type StaffUncheckedUpdateWithoutClassroom_staffsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1168,7 +1128,6 @@ export type StaffCreateWithoutShift_slotsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1199,7 +1158,6 @@ export type StaffUncheckedCreateWithoutShift_slotsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1244,7 +1202,6 @@ export type StaffUpdateWithoutShift_slotsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1275,7 +1232,6 @@ export type StaffUncheckedUpdateWithoutShift_slotsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1304,7 +1260,6 @@ export type StaffCreateWithoutInvitationsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1335,7 +1290,6 @@ export type StaffUncheckedCreateWithoutInvitationsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1380,7 +1334,6 @@ export type StaffUpdateWithoutInvitationsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1411,7 +1364,6 @@ export type StaffUncheckedUpdateWithoutInvitationsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1440,7 +1392,6 @@ export type StaffCreateWithoutStaff_requestsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1471,7 +1422,6 @@ export type StaffUncheckedCreateWithoutStaff_requestsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1516,7 +1466,6 @@ export type StaffUpdateWithoutStaff_requestsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1547,7 +1496,6 @@ export type StaffUncheckedUpdateWithoutStaff_requestsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1576,7 +1524,6 @@ export type StaffCreateWithoutNotificationsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1607,7 +1554,6 @@ export type StaffUncheckedCreateWithoutNotificationsInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1652,7 +1598,6 @@ export type StaffUpdateWithoutNotificationsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1683,7 +1628,6 @@ export type StaffUncheckedUpdateWithoutNotificationsInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1712,7 +1656,6 @@ export type StaffCreateManyNurseryInput = {
   employment_type?: $Enums.EmploymentType | null
   job_type?: $Enums.JobType | null
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: Prisma.StaffCreatecapable_class_idsInput | string[]
   staff_login_id?: string | null
   work_availability_start?: Date | string | null
   work_availability_end?: Date | string | null
@@ -1737,7 +1680,6 @@ export type StaffUpdateWithoutNurseryInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1767,7 +1709,6 @@ export type StaffUncheckedUpdateWithoutNurseryInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1797,7 +1738,6 @@ export type StaffUncheckedUpdateManyWithoutNurseryInput = {
   employment_type?: Prisma.NullableEnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType | null
   job_type?: Prisma.NullableEnumJobTypeFieldUpdateOperationsInput | $Enums.JobType | null
   has_nursery_teacher_license?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  capable_class_ids?: Prisma.StaffUpdatecapable_class_idsInput | string[]
   staff_login_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_availability_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   work_availability_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1890,7 +1830,6 @@ export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   employment_type?: boolean
   job_type?: boolean
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: boolean
   staff_login_id?: boolean
   work_availability_start?: boolean
   work_availability_end?: boolean
@@ -1923,7 +1862,6 @@ export type StaffSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   employment_type?: boolean
   job_type?: boolean
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: boolean
   staff_login_id?: boolean
   work_availability_start?: boolean
   work_availability_end?: boolean
@@ -1950,7 +1888,6 @@ export type StaffSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   employment_type?: boolean
   job_type?: boolean
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: boolean
   staff_login_id?: boolean
   work_availability_start?: boolean
   work_availability_end?: boolean
@@ -1977,7 +1914,6 @@ export type StaffSelectScalar = {
   employment_type?: boolean
   job_type?: boolean
   has_nursery_teacher_license?: boolean
-  capable_class_ids?: boolean
   staff_login_id?: boolean
   work_availability_start?: boolean
   work_availability_end?: boolean
@@ -1992,7 +1928,7 @@ export type StaffSelectScalar = {
   updated_at?: boolean
 }
 
-export type StaffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nursery_id" | "name" | "last_name" | "first_name" | "name_kana" | "phone_number" | "employment_type" | "job_type" | "has_nursery_teacher_license" | "capable_class_ids" | "staff_login_id" | "work_availability_start" | "work_availability_end" | "can_work_early_shift" | "can_work_late_shift" | "can_work_extended_care" | "is_active" | "email" | "password_hash" | "role" | "created_at" | "updated_at", ExtArgs["result"]["staff"]>
+export type StaffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nursery_id" | "name" | "last_name" | "first_name" | "name_kana" | "phone_number" | "employment_type" | "job_type" | "has_nursery_teacher_license" | "staff_login_id" | "work_availability_start" | "work_availability_end" | "can_work_early_shift" | "can_work_late_shift" | "can_work_extended_care" | "is_active" | "email" | "password_hash" | "role" | "created_at" | "updated_at", ExtArgs["result"]["staff"]>
 export type StaffInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   nursery?: boolean | Prisma.NurseryDefaultArgs<ExtArgs>
   classroom_staffs?: boolean | Prisma.Staff$classroom_staffsArgs<ExtArgs>
@@ -2030,7 +1966,6 @@ export type $StaffPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     employment_type: $Enums.EmploymentType | null
     job_type: $Enums.JobType | null
     has_nursery_teacher_license: boolean
-    capable_class_ids: string[]
     staff_login_id: string | null
     work_availability_start: Date | null
     work_availability_end: Date | null
@@ -2482,7 +2417,6 @@ export interface StaffFieldRefs {
   readonly employment_type: Prisma.FieldRef<"Staff", 'EmploymentType'>
   readonly job_type: Prisma.FieldRef<"Staff", 'JobType'>
   readonly has_nursery_teacher_license: Prisma.FieldRef<"Staff", 'Boolean'>
-  readonly capable_class_ids: Prisma.FieldRef<"Staff", 'String[]'>
   readonly staff_login_id: Prisma.FieldRef<"Staff", 'String'>
   readonly work_availability_start: Prisma.FieldRef<"Staff", 'DateTime'>
   readonly work_availability_end: Prisma.FieldRef<"Staff", 'DateTime'>

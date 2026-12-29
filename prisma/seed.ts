@@ -19,12 +19,12 @@ import { parseTimeToDate } from "../src/lib/nursery-time";
 import { hashPassword } from "../src/lib/user-db";
 
 const SEED_STAFF = [
-  { id: "staff-1", staff_id: "000001", name: "山田 花子", last_name: "山田", first_name: "花子", employment_type: "seikin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, capable_class_ids: ["class-1", "class-mixed"], work_availability: { start: "07:00", end: "19:30" }, is_active: true },
-  { id: "staff-2", staff_id: "000002", name: "佐藤 太郎", last_name: "佐藤", first_name: "太郎", employment_type: "hijokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, capable_class_ids: ["class-1"], work_availability: { start: "07:30", end: "09:00" }, is_active: true },
-  { id: "staff-3", staff_id: "000003", name: "鈴木 美咲", last_name: "鈴木", first_name: "美咲", employment_type: "jokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, capable_class_ids: ["class-2", "class-mixed"], work_availability: { start: "15:00", end: "19:00" }, is_active: true },
-  { id: "staff-4", staff_id: "000004", name: "高橋 健", last_name: "高橋", first_name: "健", employment_type: "hijokin" as const, job_type: "nurse" as const, has_nursery_teacher_license: false, capable_class_ids: ["class-0"], work_availability: { start: "14:00", end: "18:00" }, is_active: true },
-  { id: "staff-5", staff_id: "000005", name: "田中 由美", last_name: "田中", first_name: "由美", employment_type: "hijokin" as const, job_type: "cook" as const, has_nursery_teacher_license: false, capable_class_ids: ["class-mixed"], work_availability: { start: "", end: "" }, is_active: true },
-  { id: "staff-6", staff_id: "000006", name: "伊藤 誠", last_name: "伊藤", first_name: "誠", employment_type: "jokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, capable_class_ids: ["class-0", "class-2"], work_availability: { start: "07:00", end: "19:00" }, is_active: true },
+  { id: "staff-1", staff_id: "000001", name: "山田 花子", last_name: "山田", first_name: "花子", employment_type: "seikin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, work_availability: { start: "07:00", end: "19:30" }, is_active: true },
+  { id: "staff-2", staff_id: "000002", name: "佐藤 太郎", last_name: "佐藤", first_name: "太郎", employment_type: "hijokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, work_availability: { start: "07:30", end: "09:00" }, is_active: true },
+  { id: "staff-3", staff_id: "000003", name: "鈴木 美咲", last_name: "鈴木", first_name: "美咲", employment_type: "jokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, work_availability: { start: "15:00", end: "19:00" }, is_active: true },
+  { id: "staff-4", staff_id: "000004", name: "高橋 健", last_name: "高橋", first_name: "健", employment_type: "hijokin" as const, job_type: "nurse" as const, has_nursery_teacher_license: false, work_availability: { start: "14:00", end: "18:00" }, is_active: true },
+  { id: "staff-5", staff_id: "000005", name: "田中 由美", last_name: "田中", first_name: "由美", employment_type: "hijokin" as const, job_type: "cook" as const, has_nursery_teacher_license: false, work_availability: { start: "", end: "" }, is_active: true },
+  { id: "staff-6", staff_id: "000006", name: "伊藤 誠", last_name: "伊藤", first_name: "誠", employment_type: "jokin" as const, job_type: "nursery_teacher" as const, has_nursery_teacher_license: true, work_availability: { start: "07:00", end: "19:00" }, is_active: true },
 ];
 
 // ログインアカウントを持つスタッフ（メール・パスワード・ロールを直接 Staff に設定）
@@ -136,7 +136,6 @@ async function main() {
         first_name: staff.first_name || null,
         employment_type: staff.employment_type,
         job_type: staff.job_type,
-        capable_class_ids: staff.capable_class_ids,
         has_nursery_teacher_license: staff.has_nursery_teacher_license,
         staff_login_id: staff.staff_id,
         work_availability_start: staff.work_availability.start
@@ -199,7 +198,6 @@ async function main() {
         staff_login_id: account.staff_id,
         employment_type: account.employment_type,
         job_type: account.job_type,
-        capable_class_ids: [],
         has_nursery_teacher_license: false,
         is_active: true,
         email: account.email,
