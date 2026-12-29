@@ -90,6 +90,9 @@ DB操作は `src/lib/*-db.ts` の関数経由で行い、ページや API route 
 
 ### PRレビューフロー
 
+レビュー観点は [docs/review-checklist.md](docs/review-checklist.md) にまとめてある。
+過去に実際に起きた不具合から逆算したもので、`/code-review` の前に一読する。
+
 ```
 実装
  ↓
