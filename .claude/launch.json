@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "playwright-ui",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["playwright", "test", "--ui-host=127.0.0.1", "--ui-port=8090"],
+      "port": 8090
     }
   ]
 }
