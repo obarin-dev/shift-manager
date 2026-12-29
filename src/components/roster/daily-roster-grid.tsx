@@ -1,21 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type MouseEvent as ReactMouseEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useClassroomsList } from "@/hooks/use-classrooms-list";
+import { useRosterLayout } from "@/hooks/use-roster-layout";
 import { useStaffList } from "@/hooks/use-staff-list";
+import { useTodayEvents } from "@/hooks/use-today-events";
 import { sortClassrooms } from "@/lib/classroom-helpers";
-import {
-  formatCalendarEntrySummary,
-  type NurseryCalendarEntry,
-} from "@/lib/nursery-helpers";
+import { formatCalendarEntrySummary } from "@/lib/nursery-helpers";
 import { RosterClassColumnHeader } from "@/components/roster/roster-class-column-header";
 import { RosterStaffSelect } from "@/components/roster/roster-staff-select";
 import { apiFetch } from "@/lib/api-fetch";
@@ -62,43 +54,6 @@ type RosterPersistencePayload = {
   slotCountsByRowAndClass: Record<string, number>;
 };
 
-const LS_KEY_COLUMN_WIDTHS = "roster:layout:columnWidths";
-const LS_KEY_ROW_HEIGHTS_PREFIX = "roster:layout:rowHeights:";
-
-function loadColumnWidthsFromStorage(): Record<string, number> {
-  try {
-    const raw = localStorage.getItem(LS_KEY_COLUMN_WIDTHS);
-    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function loadRowHeightsFromStorage(dateKey: string): Record<string, number> {
-  try {
-    const raw = localStorage.getItem(`${LS_KEY_ROW_HEIGHTS_PREFIX}${dateKey}`);
-    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveColumnWidthsToStorage(widths: Record<string, number>) {
-  try {
-    localStorage.setItem(LS_KEY_COLUMN_WIDTHS, JSON.stringify(widths));
-  } catch {
-    // localStorage unavailable (SSR or private browsing) — silently ignore
-  }
-}
-
-function saveRowHeightsToStorage(dateKey: string, heights: Record<string, number>) {
-  try {
-    localStorage.setItem(`${LS_KEY_ROW_HEIGHTS_PREFIX}${dateKey}`, JSON.stringify(heights));
-  } catch {
-    // localStorage unavailable — silently ignore
-  }
-}
-
 function createDefaultRows() {
   return buildRosterTimeSlots(DEFAULT_START_TIME, DEFAULT_END_TIME, DEFAULT_STEP_MINUTES).map(
     (timeSlot) => ({
@@ -138,8 +93,6 @@ export function DailyRosterGrid({
   /** 日付×クラス×時間ごとの表示プルダウン数 */
   const [cellSlotCounts, setCellSlotCounts] = useState<Record<string, number>>({});
   const [addMenuRowId, setAddMenuRowId] = useState<string | null>(null);
-  const [columnWidths, setColumnWidths] = useState<Record<string, number>>({});
-  const [rowHeights, setRowHeights] = useState<Record<string, number>>({});
   const [saveMessage, setSaveMessage] = useState<string>("");
   const [isSaving, setIsSaving] = useState(false);
   const [isLoadingRoster, setIsLoadingRoster] = useState(false);
@@ -147,10 +100,17 @@ export function DailyRosterGrid({
   const [draftPayload, setDraftPayload] = useState<RosterPersistencePayload | null>(null);
   const [staffPresences, setStaffPresences] = useState<StaffPresence[]>([]);
   const [hasExistingRoster, setHasExistingRoster] = useState(false);
-  const [todayEvents, setTodayEvents] = useState<NurseryCalendarEntry[]>([]);
-  const columnResizeState = useRef<{ classroomId: string; startX: number; startWidth: number } | null>(null);
-  const rowResizeState = useRef<{ rowId: string; startY: number; startHeight: number } | null>(null);
   const focusDateRef = useRef(focusDate);
+
+  const todayEvents = useTodayEvents(focusDate);
+  const {
+    columnWidths,
+    rowHeights,
+    startColumnResize,
+    startRowResize,
+    restoreRowHeightsForDate,
+    forgetRowHeight,
+  } = useRosterLayout(focusDate);
 
   const assignmentMap = useMemo(
     () => buildRosterAssignmentMap(assignments),
@@ -171,40 +131,6 @@ export function DailyRosterGrid({
   const isMasterLoading = isClassroomsLoading || isStaffLoading;
   const masterLoadError = classroomsError ?? staffError;
   const isLoading = isMasterLoading || isLoadingRoster;
-
-  useEffect(() => {
-    let active = true;
-
-    const loadTodayEvents = async () => {
-      try {
-        const params = new URLSearchParams({
-          from: focusDate,
-          to: focusDate,
-        });
-        const response = await apiFetch(`/api/calendar-entries?${params.toString()}`, {
-          cache: "no-store",
-        });
-        const body = (await response.json()) as { data?: NurseryCalendarEntry[] };
-        if (!active) {
-          return;
-        }
-        if (!response.ok || !body.data) {
-          setTodayEvents([]);
-          return;
-        }
-        setTodayEvents(body.data);
-      } catch {
-        if (active) {
-          setTodayEvents([]);
-        }
-      }
-    };
-
-    void loadTodayEvents();
-    return () => {
-      active = false;
-    };
-  }, [focusDate]);
 
   const updateTodayChildCount = (classroomId: string, count: number) => {
     const key = dailyChildCountKey(focusDate, classroomId);
@@ -505,82 +431,15 @@ export function DailyRosterGrid({
       }
       return next;
     });
-    setRowHeights((current) => {
-      const next = { ...current };
-      delete next[rowId];
-      return next;
-    });
+    forgetRowHeight(rowId);
     if (addMenuRowId === rowId) {
       setAddMenuRowId(null);
     }
   };
 
-  const startColumnResize = (
-    classroomId: string,
-    event: ReactMouseEvent<HTMLDivElement>,
-  ) => {
-    event.preventDefault();
-    const currentWidth = columnWidths[classroomId] ?? 120;
-    columnResizeState.current = {
-      classroomId,
-      startX: event.clientX,
-      startWidth: currentWidth,
-    };
-  };
-
-  const startRowResize = (rowId: string, event: ReactMouseEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const currentHeight = rowHeights[rowId] ?? 56;
-    rowResizeState.current = {
-      rowId,
-      startY: event.clientY,
-      startHeight: currentHeight,
-    };
-  };
-
   useEffect(() => {
     focusDateRef.current = focusDate;
   }, [focusDate]);
-
-  useEffect(() => {
-    setColumnWidths(loadColumnWidthsFromStorage());
-  }, []);
-
-  useEffect(() => {
-    saveColumnWidthsToStorage(columnWidths);
-  }, [columnWidths]);
-
-  useEffect(() => {
-    saveRowHeightsToStorage(focusDateRef.current, rowHeights);
-  }, [rowHeights]);
-
-  useEffect(() => {
-    const onMouseMove = (event: MouseEvent) => {
-      if (columnResizeState.current) {
-        const { classroomId, startX, startWidth } = columnResizeState.current;
-        const nextWidth = Math.max(76, startWidth + (event.clientX - startX));
-        setColumnWidths((current) => ({ ...current, [classroomId]: nextWidth }));
-      }
-
-      if (rowResizeState.current) {
-        const { rowId, startY, startHeight } = rowResizeState.current;
-        const nextHeight = Math.max(44, startHeight + (event.clientY - startY));
-        setRowHeights((current) => ({ ...current, [rowId]: nextHeight }));
-      }
-    };
-
-    const onMouseUp = () => {
-      columnResizeState.current = null;
-      rowResizeState.current = null;
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", onMouseUp);
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
-    };
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -631,7 +490,7 @@ export function DailyRosterGrid({
         if (!data.data) {
           setHasExistingRoster(false);
           setAssignments([]);
-          setRowHeights(loadRowHeightsFromStorage(focusDate));
+          restoreRowHeightsForDate(focusDate);
           setDailyChildCounts((current) => {
             const next = { ...current };
             for (const classroom of classrooms) {
@@ -659,7 +518,7 @@ export function DailyRosterGrid({
         setHasExistingRoster(true);
         setRows(data.data.rows);
         setAssignments(migrateRosterAssignments(data.data.rows, data.data.assignments, classrooms));
-        setRowHeights(loadRowHeightsFromStorage(focusDate));
+        restoreRowHeightsForDate(focusDate);
         setDailyChildCounts((current) => {
           const next = { ...current };
           for (const classroom of classrooms) {
