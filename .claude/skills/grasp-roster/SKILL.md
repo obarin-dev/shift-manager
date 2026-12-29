@@ -8,33 +8,27 @@
 
 ## どこにあるか
 
-**体制表の作成機能は roster-app（ポート 3001 の独立 Next.js アプリ）へ切り出されている。** 本体に残っているのは表示用のコンポーネントのみ。
-
 | ファイル | 責務 |
 |---------|------|
-| `roster-app/src/lib/roster-db.ts` | RosterSheet の取得・保存（upsert）。JSON ペイロードの読み書きと `migrateRosterAssignments()` の適用 |
-| `roster-app/src/lib/roster-helpers.ts` | RosterSheet の型定義・ペイロード操作ユーティリティ・旧データのマイグレーション関数群 |
-| `roster-app/src/lib/roster-boundary.ts` | 本体の API（クラス一覧・シフト表）を HTTP 経由で呼ぶ境界 |
-| `roster-app/src/app/roster` | 管理者向け体制表作成ページ |
-| `roster-app/src/app/api/roster` | 体制表の取得・保存 API |
-
-本体（`src/`）側に残るもの:
-
-| ファイル | 責務 |
-|---------|------|
-| `roster-helpers.ts` | 型とペイロード操作。`/home` の読み取り専用グリッドが使う |
-| `shift-schedule-class-sections.ts` | 月次シフト表の縦軸をクラス別にグループ化する構造を構築。体制表とは別の表示用ロジック |
+| `roster-db.ts` | RosterSheet の取得・保存（upsert）。JSON ペイロードの読み書きと `migrateRosterAssignments()` の適用 |
+| `roster-template-db.ts` | RosterTemplate（毎日のベースになる行と枠数）の取得・保存 |
+| `roster-draft.ts` | シフト表からその日の在勤者を取り出し、たたき台を組み立てる |
+| `roster-helpers.ts` | 型定義・ペイロード操作ユーティリティ・旧データのマイグレーション関数群 |
+| `use-roster-sheet.ts` | グリッドの状態・読み込み・保存 |
+| `daily-roster-grid.tsx` | グリッドの描画。`/roster` と `/home`（読み取り専用）で使う |
+| `src/app/roster/page.tsx` | 管理者向け体制表作成ページ（テンプレート編集は `src/app/roster/template/page.tsx`） |
+| `src/app/api/roster/route.ts` | 体制表の取得・保存 API（`draft`・`template` は配下の別 route） |
+| `shift-schedule-class-sections.ts` | 月次シフト表の縦軸をクラス別にグループ化する。体制表とは別の表示用ロジック |
 
 ## 依存方向
 
 ```
-roster-app/src/lib/roster-db.ts
-  → roster-app/src/lib/roster-helpers.ts（型・マイグレーション）
-  → roster-app/src/lib/roster-boundary.ts（本体の API を HTTP で参照）
-  → prisma.ts（roster-app 専用スキーマ。DB は本体と同じ Postgres を共有）
+src/lib/roster-db.ts
+  → roster-helpers.ts（型・マイグレーション）
+  → classroom-db.ts（旧データの解釈に使うクラス一覧）
+src/lib/roster-draft.ts
+  → classroom-db.ts / prisma.ts（ShiftSchedule・ShiftSlot を読む）
 ```
-
-roster-app は本体の DB 層を直接呼ばず、クラス一覧やシフト表は HTTP 経由で取得する。認証は `AUTH_SECRET` を共有し、本体が発行した JWT セッション Cookie をそのまま検証する。
 
 ShiftSchedule と RosterSheet は DB レベルで独立しており、相互参照はない。体制表ページがシフト表データを参照することはあるが、永続化のフローは別。
 

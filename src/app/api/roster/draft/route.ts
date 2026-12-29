@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth-session";
+import { getSession, isAdminOrManager } from "@/lib/auth-session";
 import { forbiddenResponse, unauthorizedResponse } from "@/lib/api-auth";
 import { generateRosterDraftFromShift } from "@/lib/roster-draft";
 
@@ -12,7 +12,7 @@ function isValidDateKey(value: string | null) {
 export async function GET(request: Request) {
   const session = await getSession();
   if (!session) return unauthorizedResponse();
-  if (session.role === "staff") return forbiddenResponse();
+  if (!isAdminOrManager(session.role)) return forbiddenResponse();
 
   const date = new URL(request.url).searchParams.get("date");
   if (!isValidDateKey(date)) {
