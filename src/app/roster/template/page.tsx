@@ -1,14 +1,15 @@
 import { requireAdminOrManager } from "@/lib/page-auth";
-import { RosterShell } from "@/components/layout/roster-shell";
+import { AdminShell } from "@/components/layout/admin-shell";
 import { AppHeader } from "@/components/layout/app-header";
 import { RosterTemplateEditor } from "@/components/roster/roster-template-editor";
 import Link from "next/link";
 
 export default async function RosterTemplatePage() {
   const { account } = await requireAdminOrManager();
+  const role = account.role;
 
   return (
-    <RosterShell activeNav="roster" account={account} scrollPanelLayout>
+    <AdminShell activeNav="roster" account={account} role={role} scrollPanelLayout>
       <div className="no-print">
         <AppHeader
           actions={
@@ -25,6 +26,6 @@ export default async function RosterTemplatePage() {
       <div className="scroll-panel-host shift-roster-page">
         <RosterTemplateEditor />
       </div>
-    </RosterShell>
+    </AdminShell>
   );
 }

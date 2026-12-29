@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { getClassroomsForRoster } from "@/lib/roster-boundary";
+import { listClassrooms } from "@/lib/classroom-db";
+import { sortClassrooms } from "@/lib/classroom-helpers";
 import {
   getRosterSheetByDate,
   normalizeRosterSheetPayload,
   saveRosterSheet,
 } from "@/lib/roster-db";
-import { getSession } from "@/lib/auth-session";
+import { getSession, isAdminOrManager } from "@/lib/auth-session";
 import { forbiddenResponse, unauthorizedResponse } from "@/lib/api-auth";
 import { getTodayJst } from "@/lib/nursery-time";
 
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "invalid_date" }, { status: 400 });
   }
 
-  if (session.role === "staff" && date !== getTodayJst()) {
+  if (!isAdminOrManager(session.role) && date !== getTodayJst()) {
     return forbiddenResponse();
   }
 
@@ -40,7 +41,7 @@ export async function GET(request: Request) {
 export async function PUT(request: Request) {
   const session = await getSession();
   if (!session) return unauthorizedResponse();
-  if (session.role === "staff") return forbiddenResponse();
+  if (!isAdminOrManager(session.role)) return forbiddenResponse();
 
   const date = new URL(request.url).searchParams.get("date");
   if (!isValidDateKey(date)) {
@@ -55,7 +56,7 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const classrooms = await getClassroomsForRoster();
+    const classrooms = sortClassrooms(await listClassrooms());
     const payload = normalizeRosterSheetPayload(body, classrooms);
     if (!payload) {
       return NextResponse.json({ error: "invalid_payload" }, { status: 400 });

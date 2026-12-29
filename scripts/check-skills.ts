@@ -13,11 +13,6 @@ const SKILLS_DIR = ".claude/skills";
 
 /**
  * ファイル名だけが書かれている場合に探す対象。ここに無ければ「消えた」と判定する。
- *
- * roster-app/ は意図的に含めない。本体の Skill は src/ の構造を説明しており、
- * roster-app へ切り出されたファイルは「本体にはもう無い」のが事実のため。
- * roster-app を指したい場合は `roster-app/src/lib/roster-db.ts` のように
- * パス付きで書けば、そのパスの実在を直接確認する。
  */
 const SEARCH_ROOTS = ["src", "scripts", "prisma"];
 
@@ -35,7 +30,7 @@ async function collectFileNames(dir: string, acc: Set<string>) {
   try {
     entries = await readdir(dir, { withFileTypes: true });
   } catch {
-    // ルートが存在しない場合は黙って飛ばす（roster-app が無い構成もありうる）
+    // ルートが存在しない場合は黙って飛ばす
     return;
   }
 
@@ -55,7 +50,7 @@ async function collectFileNames(dir: string, acc: Set<string>) {
 /**
  * 参照が実在するかを判定する。
  *
- * - パスを含む（`roster-app/src/lib/roster-db.ts`）→ そのパスを直接確認する
+ * - パスを含む（`src/lib/roster-db.ts`）→ そのパスを直接確認する
  * - ファイル名のみ（`roster-db.ts`）→ SEARCH_ROOTS 内に同名ファイルがあるか探す
  */
 async function refExists(ref: string, knownNames: Set<string>): Promise<boolean> {

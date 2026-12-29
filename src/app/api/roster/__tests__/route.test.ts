@@ -12,8 +12,8 @@ vi.mock("@/lib/roster-db", () => ({
   saveRosterSheet: vi.fn(),
 }));
 
-vi.mock("@/lib/roster-boundary", () => ({
-  getClassroomsForRoster: vi.fn(),
+vi.mock("@/lib/classroom-db", () => ({
+  listClassrooms: vi.fn(),
 }));
 
 vi.mock("@/lib/nursery-time", async (importOriginal) => {
@@ -27,7 +27,7 @@ import {
   normalizeRosterSheetPayload,
   saveRosterSheet,
 } from "@/lib/roster-db";
-import { getClassroomsForRoster } from "@/lib/roster-boundary";
+import { listClassrooms } from "@/lib/classroom-db";
 import { GET, PUT } from "../route";
 
 const ADMIN_SESSION: SessionData = {
@@ -166,7 +166,7 @@ describe("PUT /api/roster", () => {
 
   it("ペイロードが不正なら 400 を返し保存しない", async () => {
     vi.mocked(getSession).mockResolvedValue(ADMIN_SESSION);
-    vi.mocked(getClassroomsForRoster).mockResolvedValue([]);
+    vi.mocked(listClassrooms).mockResolvedValue([]);
     vi.mocked(normalizeRosterSheetPayload).mockReturnValue(null);
     const res = await PUT(makePut("2026-07-07", { foo: "bar" }));
     expect(res.status).toBe(400);
@@ -175,7 +175,7 @@ describe("PUT /api/roster", () => {
 
   it("正常なら保存して 200 を返す", async () => {
     vi.mocked(getSession).mockResolvedValue(ADMIN_SESSION);
-    vi.mocked(getClassroomsForRoster).mockResolvedValue([]);
+    vi.mocked(listClassrooms).mockResolvedValue([]);
     vi.mocked(normalizeRosterSheetPayload).mockReturnValue(SAMPLE_SHEET);
     vi.mocked(saveRosterSheet).mockResolvedValue(undefined);
     const res = await PUT(makePut("2026-07-07", SAMPLE_SHEET));
@@ -185,7 +185,7 @@ describe("PUT /api/roster", () => {
 
   it("保存時の例外は 500 を返す", async () => {
     vi.mocked(getSession).mockResolvedValue(ADMIN_SESSION);
-    vi.mocked(getClassroomsForRoster).mockResolvedValue([]);
+    vi.mocked(listClassrooms).mockResolvedValue([]);
     vi.mocked(normalizeRosterSheetPayload).mockReturnValue(SAMPLE_SHEET);
     vi.mocked(saveRosterSheet).mockRejectedValue(new Error("db error"));
     const res = await PUT(makePut("2026-07-07", SAMPLE_SHEET));

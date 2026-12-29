@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth-session";
+import { getSession, isAdminOrManager } from "@/lib/auth-session";
 import { forbiddenResponse, unauthorizedResponse } from "@/lib/api-auth";
 import { getRosterTemplate, saveRosterTemplate, isRosterTemplatePayload } from "@/lib/roster-template-db";
 
@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export async function GET() {
   const session = await getSession();
   if (!session) return unauthorizedResponse();
-  if (session.role === "staff") return forbiddenResponse();
+  if (!isAdminOrManager(session.role)) return forbiddenResponse();
 
   try {
     const data = await getRosterTemplate();
@@ -22,7 +22,7 @@ export async function GET() {
 export async function PUT(request: Request) {
   const session = await getSession();
   if (!session) return unauthorizedResponse();
-  if (session.role === "staff") return forbiddenResponse();
+  if (!isAdminOrManager(session.role)) return forbiddenResponse();
 
   let body: unknown;
   try {
