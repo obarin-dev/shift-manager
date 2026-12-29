@@ -11,5 +11,8 @@ export default defineConfig({
   },
   datasource: {
     url: process.env["DATABASE_URL"],
+    // `prisma migrate diff --from-migrations` を使うときだけ必要。
+    // 未設定なら従来どおり動く（空の一時DBを指すこと。中身は毎回捨てられる）
+    shadowDatabaseUrl: process.env["SHADOW_DATABASE_URL"],
   },
 });
