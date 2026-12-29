@@ -42,7 +42,6 @@ export async function createInitialSetup(input: SetupInput): Promise<void> {
         password_hash: passwordHash,
         role: "admin",
         is_active: true,
-        capable_class_ids: [],
         staff_login_id: "000001",
       },
     });

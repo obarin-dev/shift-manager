@@ -43,7 +43,6 @@ export function toStaffMember(record: PrismaStaff): StaffMember {
     first_name: record.first_name ?? record.name.split(/[\s　]/).slice(1).join(" ") ?? "",
     role: record.role ?? null,
     roleLabel: getJobTypeLabel(record.job_type as JobType | null),
-    capable_class_ids: record.capable_class_ids ?? [],
     employment_type: record.employment_type as EmploymentType | null,
     job_type: record.job_type as JobType | null,
     has_nursery_teacher_license: record.has_nursery_teacher_license,
@@ -130,7 +129,6 @@ export async function createStaff(input: StaffWriteInput, nurseryId?: string) {
     const row = await prisma.staff.create({
       data: {
         nursery_id: resolvedNurseryId,
-        capable_class_ids: [],
         ...buildStaffData(input, staffLoginId),
       },
     });

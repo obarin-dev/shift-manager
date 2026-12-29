@@ -24,7 +24,6 @@ export function useStaffList({ enabled = true }: { enabled?: boolean } = {}) {
       setStaff(
         (body.data ?? []).map((member) => ({
           ...member,
-          capable_class_ids: member.capable_class_ids ?? [],
           work_availability: member.work_availability ?? { start: "", end: "" },
         })),
       );

@@ -1508,7 +1508,6 @@ export const StaffScalarFieldEnum = {
   employment_type: 'employment_type',
   job_type: 'job_type',
   has_nursery_teacher_license: 'has_nursery_teacher_license',
-  capable_class_ids: 'capable_class_ids',
   staff_login_id: 'staff_login_id',
   work_availability_start: 'work_availability_start',
   work_availability_end: 'work_availability_end',
