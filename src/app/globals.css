@@ -751,6 +751,20 @@ input {
   font-weight: 800;
 }
 
+.app-sidebar__mobile-toggle {
+  display: none;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 14px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
 .app-sidebar__toggle:hover {
   border-color: var(--primary);
   color: var(--primary-dark);
@@ -4509,7 +4523,8 @@ a.home-card:hover {
   }
 
   .home-layout {
-    grid-template-columns: 1fr;
+    /* 1fr だけだと、幅の広い表に合わせてページ全体が横に広がる */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .app-sidebar {
@@ -4519,6 +4534,42 @@ a.home-card:hover {
     max-height: none;
     overflow: visible;
     border-radius: 24px;
+  }
+
+  /* メニューが上に積まれるため、画面の高さに固定すると中身が見えなくなる */
+  .home-page:has(.home-content--scroll-panel),
+  .home-shell:has(.home-content--scroll-panel),
+  .home-layout:has(.home-content--scroll-panel) {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .home-layout {
+    grid-template-rows: auto 1fr;
+  }
+
+  .home-content--scroll-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .app-sidebar.is-collapsed {
+    width: 100%;
+  }
+
+  .app-sidebar__toggle {
+    display: none;
+  }
+
+  .app-sidebar__mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .app-sidebar:not(.is-mobile-open) .app-sidebar__nav,
+  .app-sidebar:not(.is-mobile-open) .app-sidebar__user-section {
+    display: none;
   }
 
   .app-header__top {

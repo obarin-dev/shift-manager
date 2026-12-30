@@ -176,7 +176,7 @@ export function RosterTemplateEditor() {
   if (classrooms.length === 0) {
     return (
       <p style={{ color: "var(--muted)" }}>
-        クラスが登録されていません。園管理の「クラス管理」でクラスを追加してください。
+        クラスが登録されていません。「設定」の「クラス管理」でクラスを追加してください。
       </p>
     );
   }

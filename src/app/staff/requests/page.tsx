@@ -22,8 +22,8 @@ export default async function StaffRequestsPage() {
           ) : null
         }
         description="休み希望や出勤希望を提出できます。提出内容は管理者の「職員の希望」で確認する想定です。"
-        eyebrow="職員メニュー"
-        title="出勤希望"
+        eyebrow={role === "staff" ? "職員メニュー" : "自分の予定"}
+        title={role === "staff" ? "出勤希望" : "自分の希望"}
       />
 
       <StaffRequestPanel />

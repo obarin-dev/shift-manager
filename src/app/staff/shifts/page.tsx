@@ -25,8 +25,8 @@ export default async function StaffShiftPage() {
             ) : null
           }
           description="保存済みの月間勤務表を確認できます。この画面では編集できません。"
-          eyebrow="職員メニュー"
-          title="勤務表"
+          eyebrow={role === "staff" ? "職員メニュー" : "自分の予定"}
+          title={role === "staff" ? "勤務表" : "公開中の勤務表"}
         />
       </div>
 

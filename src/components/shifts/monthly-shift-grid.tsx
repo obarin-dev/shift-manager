@@ -480,7 +480,7 @@ export function MonthlyShiftGrid({
   if (shiftTypes.filter((shift) => shift.is_active).length === 0) {
     return (
       <p style={{ color: "var(--muted)" }}>
-        勤務区分が登録されていません。園管理の「勤務区分マスタ」で区分を追加してください。
+        勤務区分が登録されていません。「設定」の「基本設定」で勤務区分を追加してください。
       </p>
     );
   }
@@ -623,7 +623,7 @@ export function MonthlyShiftGrid({
         </div>
         <p style={{ margin: 0, color: "var(--muted)", fontWeight: 600, fontSize: "0.92rem" }}>
           {readOnly
-            ? "この画面では勤務表を確認できます。編集は管理者の「勤務表」から行います。"
+            ? "この画面では勤務表を確認できます。編集は、管理者が「毎月の仕事」の「勤務表」で行います。"
             : scheduleStatus === "published"
               ? "公開済みの勤務表です。編集すると未保存の変更として扱われます。"
             : isSavedSchedule
