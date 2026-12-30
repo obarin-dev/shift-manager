@@ -623,7 +623,7 @@ export function MonthlyShiftGrid({
         </div>
         <p style={{ margin: 0, color: "var(--muted)", fontWeight: 600, fontSize: "0.92rem" }}>
           {readOnly
-            ? "この画面では勤務表を確認できます。編集は管理者の「勤務表作成」から行います。"
+            ? "この画面では勤務表を確認できます。編集は管理者の「勤務表」から行います。"
             : scheduleStatus === "published"
               ? "公開済みの勤務表です。編集すると未保存の変更として扱われます。"
             : isSavedSchedule

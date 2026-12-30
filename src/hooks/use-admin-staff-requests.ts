@@ -33,7 +33,7 @@ export function useAdminStaffRequests(targetMonth: string, enabled = true) {
       .catch((err: unknown) => {
         if (err instanceof UnauthorizedError) return;
         if (isMounted) {
-          setError("希望一覧の読み込みに失敗しました。");
+          setError("職員の希望の読み込みに失敗しました。");
           setGroups([]);
         }
       })

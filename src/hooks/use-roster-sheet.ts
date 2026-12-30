@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import type { Classroom } from "@/lib/classroom-helpers";
 import {
-  buildMockRosterAssignments,
   buildRosterAssignmentMap,
   buildRosterTimeSlots,
   buildTemplateAwareAssignments,
@@ -286,19 +285,12 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
 
   // --- 生成 ---------------------------------------------------------------
 
-  const runAiGeneration = () => {
-    const scheduleRows = rows
-      .filter((row): row is Extract<RosterRow, { kind: "schedule" }> => row.kind === "schedule")
-      .map((row) => ({ id: row.id, timeSlot: row.timeSlot }));
-    setAssignments(buildMockRosterAssignments(focusDate, scheduleRows, classrooms));
-  };
-
   const applyDraftPayload = (payload: RosterPersistencePayload) => {
     setRows(payload.rows);
     setAssignments(migrateRosterAssignments(payload.rows, payload.assignments, classrooms));
     setHasExistingRoster(false);
     setCellSlotCounts(clearCellSlotCountsForDate);
-    setSaveMessage("シフト表からたたき台を生成しました。内容を確認して「保存」してください。");
+    setSaveMessage("勤務表からたたき台を生成しました。内容を確認して「保存」してください。");
   };
 
   const generateFromShift = async () => {
@@ -307,7 +299,7 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
     if (hasExistingRoster) {
       if (
         !window.confirm(
-          "現在の体制表をシフト表から生成した内容で上書きします。\n\n「保存」ボタンを押すまで DB には反映されません。",
+          "現在の体制表を勤務表から生成した内容で上書きします。\n\n「保存」ボタンを押すまで DB には反映されません。",
         )
       ) {
         return;
@@ -344,12 +336,12 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
         );
         applyTemplateCellSlotCounts(templateRows, templateSlotCounts);
         setSaveMessage(
-          "テンプレートにシフト表のスタッフを配置しました。内容を確認して「保存」してください。",
+          "テンプレートに勤務表のスタッフを配置しました。内容を確認して「保存」してください。",
         );
       } else if (draftPayload) {
         applyDraftPayload(draftPayload);
       } else {
-        setSaveMessage("テンプレートも公開済みシフト表のデータもありません。");
+        setSaveMessage("テンプレートも公開済み勤務表のデータもありません。");
       }
     } catch {
       setSaveMessage("生成に失敗しました");
@@ -546,7 +538,6 @@ export function useRosterSheet({ focusDate, classrooms, onSheetLoaded }: UseRost
     updateNoteRowLabel,
     removeRow,
 
-    runAiGeneration,
     generateFromShift,
     save,
   };

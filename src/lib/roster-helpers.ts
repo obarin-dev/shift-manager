@@ -23,11 +23,6 @@ export type RosterCellAssignment = {
   time_slot?: RosterTimeSlot;
 };
 
-export type RosterScheduleRowRef = {
-  id: string;
-  timeSlot: RosterTimeSlot;
-};
-
 export const ROSTER_START_HOUR = 7;
 export const ROSTER_END_HOUR = 19;
 export const ROSTER_DEFAULT_START_TIME = "07:00";
@@ -106,20 +101,6 @@ export function buildRosterTimeSlots(
   );
 }
 
-function hashSeed(value: string) {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash * 31 + value.charCodeAt(index)) | 0;
-  }
-  return Math.abs(hash);
-}
-
-function getClassroomStaffPool(classroom: Classroom) {
-  return [classroom.mainStaffId, ...classroom.otherStaffIds].filter(
-    (id): id is string => Boolean(id),
-  );
-}
-
 function normalizeRosterTime(value: string) {
   const parts = parseTimeParts(value);
   if (!parts) {
@@ -188,35 +169,6 @@ export function migrateRosterAssignments(
   }
 
   return migrated;
-}
-
-export function buildMockRosterAssignments(
-  dateKey: string,
-  scheduleRows: RosterScheduleRowRef[],
-  classrooms: Classroom[] = [],
-): RosterCellAssignment[] {
-  return scheduleRows.flatMap((row) =>
-    classrooms.map((classroom) => {
-      const pool = getClassroomStaffPool(classroom);
-      const timeSlot = row.timeSlot;
-
-      if (pool.length === 0) {
-        return { row_id: row.id, classroom_id: classroom.id, staff_ids: [] };
-      }
-
-      const seed = hashSeed(`${dateKey}:${row.id}:${classroom.id}:${timeSlot}`);
-      const primary = pool[seed % pool.length]!;
-      const hour = Number(timeSlot.split(":")[0]);
-
-      if (pool.length > 1 && hour >= 9 && hour <= 16 && seed % 3 === 0) {
-        const secondary = pool[(seed + 1) % pool.length]!;
-        const staff_ids = primary === secondary ? [primary] : [primary, secondary];
-        return { row_id: row.id, classroom_id: classroom.id, staff_ids };
-      }
-
-      return { row_id: row.id, classroom_id: classroom.id, staff_ids: [primary] };
-    }),
-  );
 }
 
 export function buildRosterAssignmentMap(assignments: RosterCellAssignment[]) {

@@ -37,7 +37,7 @@ const NURSERY_HUB_CARDS: NurseryHubCardConfig[] = [
     title: "クラス管理",
     description: "クラス名、年齢区分、園児数、担当職員を管理します。",
     path: "/nursery/classes",
-    iconPath: "M5 5h14M5 12h14M5 19h14M8 5v14M16 5v14",
+    iconPath: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   },
   {
     title: "職員管理",

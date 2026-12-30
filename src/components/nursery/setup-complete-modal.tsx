@@ -45,9 +45,9 @@ export function SetupCompleteModal() {
           <h2 className="onboarding-complete__title" id="setup-complete-title">
             初期設定が完了しました！
           </h2>
-          <p className="onboarding-complete__desc">さっそくシフト表の作成を始めましょう。</p>
+          <p className="onboarding-complete__desc">さっそく勤務表の作成を始めましょう。</p>
           <div className="onboarding-complete__actions">
-            <a href="/shifts" className="primary-button">シフト表を作成する →</a>
+            <a href="/shifts" className="primary-button">勤務表を作成する →</a>
             <button type="button" className="secondary-button" onClick={dismiss}>閉じる</button>
           </div>
         </div>

@@ -14,8 +14,8 @@ export default async function RequestsPage() {
       <AppHeader
         actions={<span className="app-header__chip">{account.roleLabel}</span>}
         description="職員名を押すと、その職員が提出した希望日を確認できます。"
-        eyebrow="管理者メニュー"
-        title="希望一覧"
+        eyebrow="毎月の仕事"
+        title="職員の希望"
       />
 
       <AdminRequestsPanel groups={groups} />

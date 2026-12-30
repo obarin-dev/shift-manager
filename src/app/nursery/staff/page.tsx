@@ -12,7 +12,7 @@ export default async function NurseryStaffPage() {
 
   return (
     <AdminShell
-      activeNav="nursery"
+      activeNav="staff"
       account={account}
       role={role}
       scrollPanelLayout

@@ -19,8 +19,8 @@ export default async function RosterPage() {
             ) : null
           }
           description="指定日のクラス別・時間帯別の職員配置を体制表として確認します。縦軸は7時〜19時、横軸はクラス名です。"
-          eyebrow="体制表"
-          title="体制表作成"
+          eyebrow="毎月の仕事"
+          title="体制表"
         />
       </div>
 

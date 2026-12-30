@@ -214,7 +214,7 @@ export function ClassesSettings({ readOnly = false }: { readOnly?: boolean }) {
           {!isLoading && !loadError && sortedClassrooms.length === 0 ? (
             <div className="classes-empty">
               <h2>クラスがまだ登録されていません</h2>
-              <p>クラスを追加すると、勤務表・体制表作成で利用できます。</p>
+              <p>クラスを追加すると、勤務表・体制表で利用できます。</p>
               {!readOnly ? (
                 <button
                   className="primary-button"

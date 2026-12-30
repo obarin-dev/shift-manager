@@ -79,7 +79,6 @@ export function DailyRosterGrid({
     updateTimeSlotAt,
     updateNoteRow,
     updateNoteRowLabel,
-    runAiGeneration,
   } = sheet;
 
   const dateHeading = formatRosterDateHeading(focusDate);
@@ -183,27 +182,19 @@ export function DailyRosterGrid({
           {!readOnly ? (
             <div style={{ display: "flex", gap: 8 }}>
               <button
-                className="primary-button"
-                type="button"
-                onClick={runAiGeneration}
-                style={{ padding: "8px 14px" }}
-              >
-                AIで作成
-              </button>
-              <button
                 className="secondary-button secondary-button--compact"
                 type="button"
                 disabled={hasPublishedSchedule !== true}
                 title={
                   hasPublishedSchedule === false
-                    ? "この月の確認中・確定済み・公開済みシフト表がありません"
+                    ? "この月の確認中・確定済み・公開済み勤務表がありません"
                     : hasPublishedSchedule === null
                       ? "確認中..."
-                      : "テンプレートにシフト表のスタッフを配置します"
+                      : "テンプレートに勤務表のスタッフを配置します"
                 }
                 onClick={() => void handleGenerateFromShift()}
               >
-                シフト表から生成
+                勤務表から生成
               </button>
               <Link
                 href="/roster/template"
