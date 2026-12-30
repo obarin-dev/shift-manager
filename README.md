@@ -46,10 +46,22 @@ npm run dev          # 開発サーバー起動
 npm run build        # ビルド
 npm run typecheck    # TypeScript 型チェック
 npm test             # テスト実行
+npm run test:e2e     # 画面の自動テスト（Playwright。下記参照）
+npm run test:e2e:ui  # 画面の自動テストを、操作の様子を見ながら実行
 npm run db:seed:demo # 開発・デモ用サンプルデータ投入（本番禁止）
 npx prisma migrate dev   # マイグレーション作成・適用
 npx prisma studio        # DB GUI
 ```
+
+## 画面の自動テスト（Playwright）
+
+`npm run test:e2e` は、テスト専用 DB を**毎回空から作り直して**実行します。開発 DB には触れません。
+
+- DB 名は `DATABASE_URL` の DB 名に `_e2e` を付けたもの（例: `shiftmanager_e2e`）。DB を作成できる権限が必要です
+- 別の場所を使う場合は `E2E_DATABASE_URL` を指定します（DB 名は `_e2e` で終わること）
+- `npm run dev` は止めてから実行します（Next.js は同じフォルダで開発サーバーを 2 つ起動できません）
+- 初回だけ `npx playwright install chromium` でブラウザを入れます
+- 結果は `npx playwright show-report` で見られます
 
 ## 環境変数
 
@@ -58,3 +70,4 @@ npx prisma studio        # DB GUI
 | `DATABASE_URL` | PostgreSQL 接続文字列 | 必須 |
 | `AUTH_SECRET` | JWT 署名シークレット | 本番のみ必須 |
 | `GEMINI_API_KEY` | Google Gemini API キー | 任意 |
+| `E2E_DATABASE_URL` | 画面の自動テスト専用 DB（毎回削除される） | 任意 |

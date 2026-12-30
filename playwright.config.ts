@@ -1,7 +1,8 @@
+import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
+import { getE2eDatabaseUrl } from "./e2e/helpers/database";
 
 // 開発中の dev サーバ (3000) と衝突しないよう E2E 専用ポートを使う。
-// 同じポートだと reuseExistingServer によって古いコードに繋がりうる。
 const PORT = 3100;
 const BASE_URL = `http://localhost:${PORT}`;
 
@@ -29,11 +30,14 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  // dev サーバを Playwright 側で起動する。手動起動前提にすると再現できない
+  // dev サーバを Playwright 側で起動する。手動起動前提にすると再現できない。
+  // テストは保存操作もするため、開発 DB ではなく毎回作り直す専用 DB につなぐ。
+  // 起動済みのサーバは別の DB を見ている可能性があるので再利用しない。
   webServer: {
-    command: `npm run dev -- -p ${PORT}`,
+    command: `npx tsx scripts/prepare-e2e-db.ts && npm run dev -- -p ${PORT}`,
     url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
+    env: { DATABASE_URL: getE2eDatabaseUrl() },
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
