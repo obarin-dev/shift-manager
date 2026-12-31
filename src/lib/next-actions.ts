@@ -8,7 +8,9 @@ export type MonthSummary = {
   month: string;
   /** 勤務表がまだ無ければ null */
   status: ShiftScheduleStatus | null;
-  /** 今日以降の日付で、まだ勤務表に反映されていない希望の件数 */
+  /** 一度でも公開したか。直して保存すると status は draft に戻るが、職員には前の版が見え続ける */
+  hasBeenPublished: boolean;
+  /** 今日以降の日付で、まだ承認されていない希望の件数。公開したことがあれば、公開後に届いたものだけ */
   pendingRequestCount: number;
 };
 
@@ -36,7 +38,7 @@ export type NextAction = {
 };
 
 function buildMonthAction(summary: MonthSummary, canPublish: boolean): NextAction | null {
-  const { month, status, pendingRequestCount } = summary;
+  const { month, status, hasBeenPublished, pendingRequestCount } = summary;
   const label = `${Number(month.slice(5))}月`;
   const base = { key: `schedule-${month}`, href: `/shifts?month=${month}` };
   const requests =
@@ -52,12 +54,21 @@ function buildMonthAction(summary: MonthSummary, canPublish: boolean): NextActio
   }
 
   if (status !== "published") {
+    const publishTitle = hasBeenPublished
+      ? `直した${label}の勤務表を、もう一度公開しましょう`
+      : `${label}の勤務表を公開しましょう`;
+    const visibility = hasBeenPublished
+      ? "職員には、前に公開した版が見えています。"
+      : "まだ職員には見えていません。";
+    // 保存済みの勤務表に希望は自動で入らないが、公開すると未反映の希望も承認になる
+    const applyGuide = requests
+      ? `${requests}入っていない希望があれば、公開の前に「希望を反映」を押してください。`
+      : "";
+
     return {
       ...base,
-      title: canPublish
-        ? `${label}の勤務表を公開しましょう`
-        : `${label}の勤務表の公開を、管理者に頼みましょう`,
-      detail: `まだ職員には見えていません。${requests}`,
+      title: canPublish ? publishTitle : `${label}の勤務表の公開を、管理者に頼みましょう`,
+      detail: `${visibility}${applyGuide}`,
       linkLabel: "勤務表を開く",
     };
   }

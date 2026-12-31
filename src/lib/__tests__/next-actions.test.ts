@@ -5,8 +5,8 @@ import { buildNextActions, type NextActionInput } from "@/lib/next-actions";
 function input(overrides: Partial<NextActionInput> = {}): NextActionInput {
   return {
     today: "2026-12-21",
-    thisMonth: { month: "2026-12", status: "published", pendingRequestCount: 0 },
-    nextMonth: { month: "2027-01", status: null, pendingRequestCount: 0 },
+    thisMonth: { month: "2026-12", status: "published", hasBeenPublished: true, pendingRequestCount: 0 },
+    nextMonth: { month: "2027-01", status: null, hasBeenPublished: false, pendingRequestCount: 0 },
     requestedStaffCount: 0,
     requestDeadlineDay: 20,
     hasTodayRoster: true,
@@ -28,7 +28,7 @@ describe("buildNextActions", () => {
 
   it("届いている希望の件数を添える", () => {
     const [action] = buildNextActions(
-      input({ nextMonth: { month: "2027-01", status: null, pendingRequestCount: 3 } }),
+      input({ nextMonth: { month: "2027-01", status: null, hasBeenPublished: false, pendingRequestCount: 3 } }),
     );
     expect(action?.detail).toBe(
       "希望の締切（12月20日）が過ぎました。職員の希望が 3 件届いています。",
@@ -38,7 +38,7 @@ describe("buildNextActions", () => {
   it("今月の勤務表 → 今日の体制表 → 来月の勤務表の順に並べる", () => {
     expect(
       titles({
-        thisMonth: { month: "2026-12", status: "draft", pendingRequestCount: 0 },
+        thisMonth: { month: "2026-12", status: "draft", hasBeenPublished: false, pendingRequestCount: 0 },
         hasTodayRoster: false,
       }),
     ).toEqual([
@@ -62,7 +62,7 @@ describe("buildNextActions", () => {
   });
 
   it("締切前でも、作り始めた勤務表があれば公開を案内する", () => {
-    const nextMonth = { month: "2027-01", status: "draft" as const, pendingRequestCount: 0 };
+    const nextMonth = { month: "2027-01", status: "draft" as const, hasBeenPublished: false, pendingRequestCount: 0 };
     expect(titles({ today: "2026-12-10", nextMonth })).toEqual(["1月の勤務表を公開しましょう"]);
   });
 
@@ -81,14 +81,14 @@ describe("buildNextActions", () => {
   });
 
   it("月末日は、今月の勤務表を案内しない", () => {
-    const thisMonth = { month: "2026-12", status: null, pendingRequestCount: 0 };
+    const thisMonth = { month: "2026-12", status: null, hasBeenPublished: false, pendingRequestCount: 0 };
     expect(titles({ today: "2026-12-30", thisMonth })[0]).toBe("12月の勤務表を作りましょう");
     expect(titles({ today: "2026-12-31", thisMonth })).toEqual(["1月の勤務表を作りましょう"]);
   });
 
   it("2 月の月末日も判定できる", () => {
-    const thisMonth = { month: "2028-02", status: null, pendingRequestCount: 0 };
-    const nextMonth = { month: "2028-03", status: "published" as const, pendingRequestCount: 0 };
+    const thisMonth = { month: "2028-02", status: null, hasBeenPublished: false, pendingRequestCount: 0 };
+    const nextMonth = { month: "2028-03", status: "published" as const, hasBeenPublished: true, pendingRequestCount: 0 };
     expect(titles({ today: "2028-02-28", thisMonth, nextMonth })).toHaveLength(1);
     expect(titles({ today: "2028-02-29", thisMonth, nextMonth })).toEqual([]);
   });
@@ -100,15 +100,48 @@ describe("buildNextActions", () => {
   });
 
   it("公開後に届いた希望は、公開できる管理者にだけ案内する", () => {
-    const nextMonth = { month: "2027-01", status: "published" as const, pendingRequestCount: 2 };
+    const nextMonth = { month: "2027-01", status: "published" as const, hasBeenPublished: true, pendingRequestCount: 2 };
     expect(titles({ nextMonth })).toEqual(["1月の勤務表に、新しい希望を反映しましょう"]);
     expect(titles({ nextMonth, canPublish: false })).toEqual([]);
   });
 
   it("公開できない人には、管理者に頼むよう案内する", () => {
-    const nextMonth = { month: "2027-01", status: "draft" as const, pendingRequestCount: 0 };
+    const nextMonth = { month: "2027-01", status: "draft" as const, hasBeenPublished: false, pendingRequestCount: 0 };
     expect(titles({ nextMonth, canPublish: false })).toEqual([
       "1月の勤務表の公開を、管理者に頼みましょう",
     ]);
+  });
+
+  it("公開後に直した勤務表は、前の版が見えていることを伝える", () => {
+    const [action] = buildNextActions(
+      input({
+        nextMonth: {
+          month: "2027-01",
+          status: "draft",
+          hasBeenPublished: true,
+          pendingRequestCount: 0,
+        },
+      }),
+    );
+    expect(action?.title).toBe("直した1月の勤務表を、もう一度公開しましょう");
+    expect(action?.detail).toBe("職員には、前に公開した版が見えています。");
+  });
+
+  it("未公開で希望が届いていれば、公開の前に反映するよう伝える", () => {
+    const detail = (pendingRequestCount: number) =>
+      buildNextActions(
+        input({
+          nextMonth: {
+            month: "2027-01",
+            status: "draft",
+            hasBeenPublished: false,
+            pendingRequestCount,
+          },
+        }),
+      )[0]?.detail;
+    expect(detail(2)).toBe(
+      "まだ職員には見えていません。職員の希望が 2 件届いています。入っていない希望があれば、公開の前に「希望を反映」を押してください。",
+    );
+    expect(detail(0)).toBe("まだ職員には見えていません。");
   });
 });

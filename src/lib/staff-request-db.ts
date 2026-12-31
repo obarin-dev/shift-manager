@@ -123,7 +123,7 @@ function getNextMonthStart(targetMonth: string) {
   return date;
 }
 
-/** その月の希望を 1 件でも出した職員の人数 */
+/** その月の希望を 1 件でも出した職員の人数。無効にした職員は一覧に出ないため含めない */
 export async function countStaffWithRequestsInMonth(
   nurseryId: string,
   targetMonth: string,
@@ -132,6 +132,7 @@ export async function countStaffWithRequestsInMonth(
     by: ["staff_id"],
     where: {
       nursery_id: nurseryId,
+      staff: { is_active: true },
       request_date: {
         gte: parseDateToDb(`${targetMonth}-01`),
         lt: getNextMonthStart(targetMonth),
@@ -141,11 +142,18 @@ export async function countStaffWithRequestsInMonth(
   return rows.length;
 }
 
-/** その月の未反映の希望を数える。過ぎた日の希望はもう反映できないため含めない */
+/**
+ * その月の、まだ承認されていない希望を数える。
+ *
+ * - 過ぎた日の希望はもう反映できず、無効にした職員の希望は一覧に出ないため、含めない
+ * - 公開済みの月は `submittedAfter` に公開日時を渡す。管理者が取り下げた希望も
+ *   submitted に戻るので、渡さないと「公開後に届いた希望」と区別できない
+ */
 export async function countSubmittedRequestsInMonth(
   nurseryId: string,
   targetMonth: string,
   today: string,
+  submittedAfter: Date | null = null,
 ): Promise<number> {
   const monthStart = `${targetMonth}-01`;
 
@@ -153,6 +161,8 @@ export async function countSubmittedRequestsInMonth(
     where: {
       nursery_id: nurseryId,
       status: "submitted",
+      staff: { is_active: true },
+      ...(submittedAfter ? { created_at: { gt: submittedAfter } } : {}),
       request_date: {
         gte: parseDateToDb(today > monthStart ? today : monthStart),
         lt: getNextMonthStart(targetMonth),

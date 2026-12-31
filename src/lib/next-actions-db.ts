@@ -1,5 +1,5 @@
 import { isClosedDate } from "@/lib/holiday-settings";
-import { buildNextActions, type NextAction } from "@/lib/next-actions";
+import { buildNextActions, type MonthSummary, type NextAction } from "@/lib/next-actions";
 import { getRequestDeadlineDay } from "@/lib/nursery-db";
 import { getHolidaySettings } from "@/lib/nursery-holiday-settings-db";
 import { getTodayJst } from "@/lib/nursery-time";
@@ -8,29 +8,41 @@ import { shiftTargetMonth } from "@/lib/shift-helpers";
 import { getShiftScheduleStatus } from "@/lib/shift-schedule-db";
 import { countStaffWithRequestsInMonth, countSubmittedRequestsInMonth } from "@/lib/staff-request-db";
 
+async function getMonthSummary(
+  nurseryId: string,
+  month: string,
+  today: string,
+): Promise<MonthSummary> {
+  const schedule = await getShiftScheduleStatus(month, nurseryId);
+  const publishedAt = schedule?.publishedAt ?? null;
+
+  return {
+    month,
+    status: schedule?.status ?? null,
+    hasBeenPublished: publishedAt !== null,
+    pendingRequestCount: await countSubmittedRequestsInMonth(nurseryId, month, today, publishedAt),
+  };
+}
+
 export async function getNextActions(
   nurseryId: string,
   canPublish: boolean,
   today: string = getTodayJst(),
 ): Promise<NextAction[]> {
-  const thisMonth = today.slice(0, 7);
-  const nextMonth = shiftTargetMonth(thisMonth, 1);
+  const thisMonthKey = today.slice(0, 7);
+  const nextMonthKey = shiftTargetMonth(thisMonthKey, 1);
 
   const [
-    thisStatus,
-    nextStatus,
-    thisCount,
-    nextCount,
+    thisMonth,
+    nextMonth,
     requestedStaffCount,
     requestDeadlineDay,
     hasTodayRoster,
     holidaySettings,
   ] = await Promise.all([
-    getShiftScheduleStatus(thisMonth, nurseryId),
-    getShiftScheduleStatus(nextMonth, nurseryId),
-    countSubmittedRequestsInMonth(nurseryId, thisMonth, today),
-    countSubmittedRequestsInMonth(nurseryId, nextMonth, today),
-    countStaffWithRequestsInMonth(nurseryId, nextMonth),
+    getMonthSummary(nurseryId, thisMonthKey, today),
+    getMonthSummary(nurseryId, nextMonthKey, today),
+    countStaffWithRequestsInMonth(nurseryId, nextMonthKey),
     getRequestDeadlineDay(nurseryId),
     hasRosterSheet(today, nurseryId),
     getHolidaySettings(nurseryId),
@@ -38,8 +50,8 @@ export async function getNextActions(
 
   return buildNextActions({
     today,
-    thisMonth: { month: thisMonth, status: thisStatus, pendingRequestCount: thisCount },
-    nextMonth: { month: nextMonth, status: nextStatus, pendingRequestCount: nextCount },
+    thisMonth,
+    nextMonth,
     requestedStaffCount,
     requestDeadlineDay,
     hasTodayRoster,
