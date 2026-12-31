@@ -116,6 +116,61 @@ export async function countSubmittedRequests(nurseryId: string): Promise<number>
   });
 }
 
+/** "YYYY-MM" の翌月 1 日 0 時（UTC）。月の範囲を絞り込むときの上限に使う */
+function getNextMonthStart(targetMonth: string) {
+  const date = new Date(`${targetMonth}-01T00:00:00.000Z`);
+  date.setUTCMonth(date.getUTCMonth() + 1);
+  return date;
+}
+
+/** その月の希望を 1 件でも出した職員の人数。無効にした職員は一覧に出ないため含めない */
+export async function countStaffWithRequestsInMonth(
+  nurseryId: string,
+  targetMonth: string,
+): Promise<number> {
+  const rows = await prisma.staffRequest.groupBy({
+    by: ["staff_id"],
+    where: {
+      nursery_id: nurseryId,
+      staff: { is_active: true },
+      request_date: {
+        gte: parseDateToDb(`${targetMonth}-01`),
+        lt: getNextMonthStart(targetMonth),
+      },
+    },
+  });
+  return rows.length;
+}
+
+/**
+ * その月の、まだ承認されていない希望を数える。
+ *
+ * - 過ぎた日の希望はもう反映できず、無効にした職員の希望は一覧に出ないため、含めない
+ * - 公開済みの月は `submittedAfter` に公開日時を渡す。管理者が取り下げた希望も
+ *   submitted に戻るので、渡さないと「公開後に届いた希望」と区別できない
+ */
+export async function countSubmittedRequestsInMonth(
+  nurseryId: string,
+  targetMonth: string,
+  today: string,
+  submittedAfter: Date | null = null,
+): Promise<number> {
+  const monthStart = `${targetMonth}-01`;
+
+  return prisma.staffRequest.count({
+    where: {
+      nursery_id: nurseryId,
+      status: "submitted",
+      staff: { is_active: true },
+      ...(submittedAfter ? { created_at: { gt: submittedAfter } } : {}),
+      request_date: {
+        gte: parseDateToDb(today > monthStart ? today : monthStart),
+        lt: getNextMonthStart(targetMonth),
+      },
+    },
+  });
+}
+
 export async function listStaffRequests(owner: StaffRequestOwner) {
   const todayBoundary = parseDateToDb(getTodayJst());
 
@@ -290,6 +345,9 @@ export async function updateStaffRequest(
         request_type: requestType,
         time_preference: input.time.trim(),
         memo: normalizeMemo(input.memo),
+        // 書き直しは出し直しとして扱う。古いままだと、勤務表の公開後に書き直した希望を
+        // 「公開後に届いた希望」として数えられない（updated_at は取り下げでも変わる）
+        created_at: new Date(),
       },
     });
     return toStaffRequestPayload(row);

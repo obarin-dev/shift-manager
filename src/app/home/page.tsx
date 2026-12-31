@@ -1,6 +1,7 @@
 import { listCalendarEntries, getTodaySpecialEvents, toDateKey } from "@/lib/calendar-entry-db";
-import { isAdminOrManager } from "@/lib/auth-session";
+import { isAdminOrManager, type UserRole } from "@/lib/auth-session";
 import { requireAuth } from "@/lib/page-auth";
+import { NextActionsCard } from "@/components/home/next-actions-card";
 import { TodayScheduleHeader } from "@/components/home/today-schedule-header";
 import { AdminShell } from "@/components/layout/admin-shell";
 import {
@@ -8,15 +9,30 @@ import {
   SetupIncompleteBanner,
 } from "@/components/nursery/setup-incomplete-banner";
 import { DailyRosterGrid } from "@/components/roster/daily-roster-grid";
+import { getNextActions } from "@/lib/next-actions-db";
 import { getPrimaryNurseryName } from "@/lib/nursery-db";
+
+/** 初期設定が残っていればその案内、済んでいれば次にやることを返す。職員には出さない */
+async function getHomeGuide(role: UserRole, nurseryId: string) {
+  if (!isAdminOrManager(role)) return null;
+
+  try {
+    const incompleteStep = await getFirstIncompleteStep();
+    if (incompleteStep) return { incompleteStep };
+    return { actions: await getNextActions(nurseryId, role === "admin") };
+  } catch (error) {
+    // 案内が出せなくても、ホームの表示は止めない
+    console.error("[HomePage] guide failed:", error);
+    return null;
+  }
+}
 
 export default async function HomePage() {
   const { account } = await requireAuth();
   const role = account.role;
-  const [nurseryName, firstIncomplete] = await Promise.all([
+  const [nurseryName, guide] = await Promise.all([
     getPrimaryNurseryName(),
-    // 案内が出せなくても、ホームの表示は止めない
-    isAdminOrManager(role) ? getFirstIncompleteStep().catch(() => null) : null,
+    getHomeGuide(role, account.nurseryId),
   ]);
   const todayLabel = new Date().toLocaleDateString("ja-JP", {
     year: "numeric",
@@ -44,7 +60,8 @@ export default async function HomePage() {
       role={role}
       scrollPanelLayout
     >
-      {firstIncomplete ? <SetupIncompleteBanner step={firstIncomplete} /> : null}
+      {guide?.incompleteStep ? <SetupIncompleteBanner step={guide.incompleteStep} /> : null}
+      {guide?.actions ? <NextActionsCard actions={guide.actions} /> : null}
       <TodayScheduleHeader
         actions={headerActions}
         dateLabel={todayLabel}

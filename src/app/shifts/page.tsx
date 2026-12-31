@@ -4,7 +4,14 @@ import { AppHeader } from "@/components/layout/app-header";
 import { MonthlyShiftGrid } from "@/components/shifts/monthly-shift-grid";
 import { getPrimaryNurseryName } from "@/lib/nursery-db";
 
-export default async function ShiftsPage() {
+type ShiftsPageProps = {
+  searchParams: Promise<{ month?: string | string[] }>;
+};
+
+export default async function ShiftsPage({ searchParams }: ShiftsPageProps) {
+  const { month } = await searchParams;
+  const initialMonth =
+    typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : undefined;
   const { account } = await requireAdminOrManager();
   const role = account.role;
   const nurseryName = await getPrimaryNurseryName();
@@ -25,7 +32,11 @@ export default async function ShiftsPage() {
       </div>
 
       <div className="scroll-panel-host shift-schedule-page">
-        <MonthlyShiftGrid nurseryName={nurseryName} canPublish={!isReadOnlyRole(role)} />
+        <MonthlyShiftGrid
+          canPublish={!isReadOnlyRole(role)}
+          initialMonth={initialMonth}
+          nurseryName={nurseryName}
+        />
       </div>
     </AdminShell>
   );

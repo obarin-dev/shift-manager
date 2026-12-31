@@ -43,6 +43,27 @@ export async function getPrimaryNurseryProfile() {
   return nursery ? toNurseryProfile(nursery) : null;
 }
 
+/** 翌月分の希望の締切日（毎月 ○ 日）。決めていなければ null */
+export async function getRequestDeadlineDay(nurseryId?: string): Promise<number | null> {
+  const nursery = await prisma.nursery.findUnique({
+    where: { id: await resolveNurseryId(nurseryId) },
+    select: { request_deadline_day: true },
+  });
+  return nursery?.request_deadline_day ?? null;
+}
+
+export async function updateRequestDeadlineDay(
+  day: number | null,
+  nurseryId?: string,
+): Promise<number | null> {
+  const nursery = await prisma.nursery.update({
+    where: { id: await resolveNurseryId(nurseryId) },
+    data: { request_deadline_day: day },
+    select: { request_deadline_day: true },
+  });
+  return nursery.request_deadline_day;
+}
+
 export async function getOnboardingStatus(nurseryId: string) {
   const [nursery, shiftTypeCount, staffCount, classroomCount] = await Promise.all([
     prisma.nursery.findUnique({

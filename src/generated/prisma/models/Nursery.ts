@@ -28,10 +28,12 @@ export type AggregateNursery = {
 
 export type NurseryAvgAggregateOutputType = {
   weekly_closed_weekdays: number | null
+  request_deadline_day: number | null
 }
 
 export type NurserySumAggregateOutputType = {
   weekly_closed_weekdays: number[]
+  request_deadline_day: number | null
 }
 
 export type NurseryMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type NurseryMinAggregateOutputType = {
   extended_close_time: Date | null
   close_on_public_holidays: boolean | null
   holiday_settings_confirmed: boolean | null
+  request_deadline_day: number | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -58,6 +61,7 @@ export type NurseryMaxAggregateOutputType = {
   extended_close_time: Date | null
   close_on_public_holidays: boolean | null
   holiday_settings_confirmed: boolean | null
+  request_deadline_day: number | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -73,6 +77,7 @@ export type NurseryCountAggregateOutputType = {
   weekly_closed_weekdays: number
   close_on_public_holidays: number
   holiday_settings_confirmed: number
+  request_deadline_day: number
   created_at: number
   updated_at: number
   _all: number
@@ -81,10 +86,12 @@ export type NurseryCountAggregateOutputType = {
 
 export type NurseryAvgAggregateInputType = {
   weekly_closed_weekdays?: true
+  request_deadline_day?: true
 }
 
 export type NurserySumAggregateInputType = {
   weekly_closed_weekdays?: true
+  request_deadline_day?: true
 }
 
 export type NurseryMinAggregateInputType = {
@@ -97,6 +104,7 @@ export type NurseryMinAggregateInputType = {
   extended_close_time?: true
   close_on_public_holidays?: true
   holiday_settings_confirmed?: true
+  request_deadline_day?: true
   created_at?: true
   updated_at?: true
 }
@@ -111,6 +119,7 @@ export type NurseryMaxAggregateInputType = {
   extended_close_time?: true
   close_on_public_holidays?: true
   holiday_settings_confirmed?: true
+  request_deadline_day?: true
   created_at?: true
   updated_at?: true
 }
@@ -126,6 +135,7 @@ export type NurseryCountAggregateInputType = {
   weekly_closed_weekdays?: true
   close_on_public_holidays?: true
   holiday_settings_confirmed?: true
+  request_deadline_day?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -228,6 +238,7 @@ export type NurseryGroupByOutputType = {
   weekly_closed_weekdays: number[]
   close_on_public_holidays: boolean
   holiday_settings_confirmed: boolean
+  request_deadline_day: number | null
   created_at: Date
   updated_at: Date
   _count: NurseryCountAggregateOutputType | null
@@ -266,6 +277,7 @@ export type NurseryWhereInput = {
   weekly_closed_weekdays?: Prisma.IntNullableListFilter<"Nursery">
   close_on_public_holidays?: Prisma.BoolFilter<"Nursery"> | boolean
   holiday_settings_confirmed?: Prisma.BoolFilter<"Nursery"> | boolean
+  request_deadline_day?: Prisma.IntNullableFilter<"Nursery"> | number | null
   created_at?: Prisma.DateTimeFilter<"Nursery"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Nursery"> | Date | string
   classrooms?: Prisma.ClassroomListRelationFilter
@@ -291,6 +303,7 @@ export type NurseryOrderByWithRelationInput = {
   weekly_closed_weekdays?: Prisma.SortOrder
   close_on_public_holidays?: Prisma.SortOrder
   holiday_settings_confirmed?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   classrooms?: Prisma.ClassroomOrderByRelationAggregateInput
@@ -319,6 +332,7 @@ export type NurseryWhereUniqueInput = Prisma.AtLeast<{
   weekly_closed_weekdays?: Prisma.IntNullableListFilter<"Nursery">
   close_on_public_holidays?: Prisma.BoolFilter<"Nursery"> | boolean
   holiday_settings_confirmed?: Prisma.BoolFilter<"Nursery"> | boolean
+  request_deadline_day?: Prisma.IntNullableFilter<"Nursery"> | number | null
   created_at?: Prisma.DateTimeFilter<"Nursery"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Nursery"> | Date | string
   classrooms?: Prisma.ClassroomListRelationFilter
@@ -344,6 +358,7 @@ export type NurseryOrderByWithAggregationInput = {
   weekly_closed_weekdays?: Prisma.SortOrder
   close_on_public_holidays?: Prisma.SortOrder
   holiday_settings_confirmed?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.NurseryCountOrderByAggregateInput
@@ -367,6 +382,7 @@ export type NurseryScalarWhereWithAggregatesInput = {
   weekly_closed_weekdays?: Prisma.IntNullableListFilter<"Nursery">
   close_on_public_holidays?: Prisma.BoolWithAggregatesFilter<"Nursery"> | boolean
   holiday_settings_confirmed?: Prisma.BoolWithAggregatesFilter<"Nursery"> | boolean
+  request_deadline_day?: Prisma.IntNullableWithAggregatesFilter<"Nursery"> | number | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Nursery"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Nursery"> | Date | string
 }
@@ -382,6 +398,7 @@ export type NurseryCreateInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -407,6 +424,7 @@ export type NurseryUncheckedCreateInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -432,6 +450,7 @@ export type NurseryUpdateInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -457,6 +476,7 @@ export type NurseryUncheckedUpdateInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -482,6 +502,7 @@ export type NurseryCreateManyInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -497,6 +518,7 @@ export type NurseryUpdateManyMutationInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -512,6 +534,7 @@ export type NurseryUncheckedUpdateManyInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -535,12 +558,14 @@ export type NurseryCountOrderByAggregateInput = {
   weekly_closed_weekdays?: Prisma.SortOrder
   close_on_public_holidays?: Prisma.SortOrder
   holiday_settings_confirmed?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type NurseryAvgOrderByAggregateInput = {
   weekly_closed_weekdays?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrder
 }
 
 export type NurseryMaxOrderByAggregateInput = {
@@ -553,6 +578,7 @@ export type NurseryMaxOrderByAggregateInput = {
   extended_close_time?: Prisma.SortOrder
   close_on_public_holidays?: Prisma.SortOrder
   holiday_settings_confirmed?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -567,12 +593,14 @@ export type NurseryMinOrderByAggregateInput = {
   extended_close_time?: Prisma.SortOrder
   close_on_public_holidays?: Prisma.SortOrder
   holiday_settings_confirmed?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type NurserySumOrderByAggregateInput = {
   weekly_closed_weekdays?: Prisma.SortOrder
+  request_deadline_day?: Prisma.SortOrder
 }
 
 export type NurseryScalarRelationFilter = {
@@ -603,6 +631,14 @@ export type NurseryUpdateweekly_closed_weekdaysInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -760,6 +796,7 @@ export type NurseryCreateWithoutCalendar_entriesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -784,6 +821,7 @@ export type NurseryUncheckedCreateWithoutCalendar_entriesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -824,6 +862,7 @@ export type NurseryUpdateWithoutCalendar_entriesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -848,6 +887,7 @@ export type NurseryUncheckedUpdateWithoutCalendar_entriesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -872,6 +912,7 @@ export type NurseryCreateWithoutShift_typesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -896,6 +937,7 @@ export type NurseryUncheckedCreateWithoutShift_typesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -936,6 +978,7 @@ export type NurseryUpdateWithoutShift_typesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -960,6 +1003,7 @@ export type NurseryUncheckedUpdateWithoutShift_typesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -984,6 +1028,7 @@ export type NurseryCreateWithoutClassroomsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   staffs?: Prisma.StaffCreateNestedManyWithoutNurseryInput
@@ -1008,6 +1053,7 @@ export type NurseryUncheckedCreateWithoutClassroomsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   staffs?: Prisma.StaffUncheckedCreateNestedManyWithoutNurseryInput
@@ -1048,6 +1094,7 @@ export type NurseryUpdateWithoutClassroomsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staffs?: Prisma.StaffUpdateManyWithoutNurseryNestedInput
@@ -1072,6 +1119,7 @@ export type NurseryUncheckedUpdateWithoutClassroomsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staffs?: Prisma.StaffUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1096,6 +1144,7 @@ export type NurseryCreateWithoutStaffsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1120,6 +1169,7 @@ export type NurseryUncheckedCreateWithoutStaffsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1160,6 +1210,7 @@ export type NurseryUpdateWithoutStaffsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1184,6 +1235,7 @@ export type NurseryUncheckedUpdateWithoutStaffsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1208,6 +1260,7 @@ export type NurseryCreateWithoutShift_schedulesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1232,6 +1285,7 @@ export type NurseryUncheckedCreateWithoutShift_schedulesInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1272,6 +1326,7 @@ export type NurseryUpdateWithoutShift_schedulesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1296,6 +1351,7 @@ export type NurseryUncheckedUpdateWithoutShift_schedulesInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1320,6 +1376,7 @@ export type NurseryCreateWithoutRoster_sheetsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1344,6 +1401,7 @@ export type NurseryUncheckedCreateWithoutRoster_sheetsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1384,6 +1442,7 @@ export type NurseryUpdateWithoutRoster_sheetsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1408,6 +1467,7 @@ export type NurseryUncheckedUpdateWithoutRoster_sheetsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1432,6 +1492,7 @@ export type NurseryCreateWithoutRoster_templateInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1456,6 +1517,7 @@ export type NurseryUncheckedCreateWithoutRoster_templateInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1496,6 +1558,7 @@ export type NurseryUpdateWithoutRoster_templateInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1520,6 +1583,7 @@ export type NurseryUncheckedUpdateWithoutRoster_templateInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1544,6 +1608,7 @@ export type NurseryCreateWithoutInvitationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1568,6 +1633,7 @@ export type NurseryUncheckedCreateWithoutInvitationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1608,6 +1674,7 @@ export type NurseryUpdateWithoutInvitationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1632,6 +1699,7 @@ export type NurseryUncheckedUpdateWithoutInvitationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1656,6 +1724,7 @@ export type NurseryCreateWithoutStaff_requestsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1680,6 +1749,7 @@ export type NurseryUncheckedCreateWithoutStaff_requestsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1720,6 +1790,7 @@ export type NurseryUpdateWithoutStaff_requestsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1744,6 +1815,7 @@ export type NurseryUncheckedUpdateWithoutStaff_requestsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1768,6 +1840,7 @@ export type NurseryCreateWithoutNotificationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomCreateNestedManyWithoutNurseryInput
@@ -1792,6 +1865,7 @@ export type NurseryUncheckedCreateWithoutNotificationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryCreateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: number | null
   created_at?: Date | string
   updated_at?: Date | string
   classrooms?: Prisma.ClassroomUncheckedCreateNestedManyWithoutNurseryInput
@@ -1832,6 +1906,7 @@ export type NurseryUpdateWithoutNotificationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUpdateManyWithoutNurseryNestedInput
@@ -1856,6 +1931,7 @@ export type NurseryUncheckedUpdateWithoutNotificationsInput = {
   weekly_closed_weekdays?: Prisma.NurseryUpdateweekly_closed_weekdaysInput | number[]
   close_on_public_holidays?: Prisma.BoolFieldUpdateOperationsInput | boolean
   holiday_settings_confirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  request_deadline_day?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classrooms?: Prisma.ClassroomUncheckedUpdateManyWithoutNurseryNestedInput
@@ -1983,6 +2059,7 @@ export type NurserySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   weekly_closed_weekdays?: boolean
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: boolean
   created_at?: boolean
   updated_at?: boolean
   classrooms?: boolean | Prisma.Nursery$classroomsArgs<ExtArgs>
@@ -2009,6 +2086,7 @@ export type NurserySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weekly_closed_weekdays?: boolean
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["nursery"]>
@@ -2024,6 +2102,7 @@ export type NurserySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   weekly_closed_weekdays?: boolean
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["nursery"]>
@@ -2039,11 +2118,12 @@ export type NurserySelectScalar = {
   weekly_closed_weekdays?: boolean
   close_on_public_holidays?: boolean
   holiday_settings_confirmed?: boolean
+  request_deadline_day?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type NurseryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "address" | "phone_number" | "open_time" | "close_time" | "extended_close_time" | "weekly_closed_weekdays" | "close_on_public_holidays" | "holiday_settings_confirmed" | "created_at" | "updated_at", ExtArgs["result"]["nursery"]>
+export type NurseryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "address" | "phone_number" | "open_time" | "close_time" | "extended_close_time" | "weekly_closed_weekdays" | "close_on_public_holidays" | "holiday_settings_confirmed" | "request_deadline_day" | "created_at" | "updated_at", ExtArgs["result"]["nursery"]>
 export type NurseryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classrooms?: boolean | Prisma.Nursery$classroomsArgs<ExtArgs>
   staffs?: boolean | Prisma.Nursery$staffsArgs<ExtArgs>
@@ -2097,6 +2177,11 @@ export type $NurseryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      *    * 休日設定を一度でも保存したか（定休なしでも true になる）
      */
     holiday_settings_confirmed: boolean
+    /**
+     * *
+     *    * 翌月分の希望の締切日（毎月 ○ 日、1〜25）。null は「決めていない」
+     */
+    request_deadline_day: number | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["nursery"]>
@@ -2542,6 +2627,7 @@ export interface NurseryFieldRefs {
   readonly weekly_closed_weekdays: Prisma.FieldRef<"Nursery", 'Int[]'>
   readonly close_on_public_holidays: Prisma.FieldRef<"Nursery", 'Boolean'>
   readonly holiday_settings_confirmed: Prisma.FieldRef<"Nursery", 'Boolean'>
+  readonly request_deadline_day: Prisma.FieldRef<"Nursery", 'Int'>
   readonly created_at: Prisma.FieldRef<"Nursery", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Nursery", 'DateTime'>
 }

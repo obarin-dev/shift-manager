@@ -19,6 +19,7 @@ import {
   normalizeShiftType,
 } from "@/lib/shift-type-colors";
 import { NurseryRestDaysSection } from "@/components/nursery-info/nursery-rest-days-section";
+import { RequestDeadlineSection } from "@/components/nursery-info/request-deadline-section";
 import { SectionEditPencilButton } from "@/components/nursery-info/section-edit-pencil-button";
 
 function toTimeInputValue(time: string) {
@@ -601,6 +602,14 @@ export function NurserySettingsPanel({ readOnly = false }: { readOnly?: boolean 
           onIsEditingChange={setIsEditingRestDays}
           readOnly={readOnly}
         />
+      </details>
+
+      {/* 希望の締切日 */}
+      <details className="nursery-info-details" open>
+        <summary className="nursery-info-details__summary">
+          <span>希望の締切日</span>
+        </summary>
+        <RequestDeadlineSection readOnly={readOnly} />
       </details>
 
       {/* 勤務区分 */}

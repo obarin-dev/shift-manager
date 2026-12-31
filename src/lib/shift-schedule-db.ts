@@ -64,6 +64,27 @@ function parsePublishedAssignments(value: Prisma.JsonValue | null): ShiftAssignm
   return assignments;
 }
 
+/** 勤務表の状態と、最後に公開した日時だけを返す。その月の勤務表がまだ無ければ null */
+export async function getShiftScheduleStatus(
+  targetMonth: string,
+  nurseryId?: string,
+): Promise<{ status: ShiftScheduleStatus; publishedAt: Date | null } | null> {
+  const resolvedNurseryId = await resolveNurseryId(nurseryId);
+  const schedule = await prisma.shiftSchedule.findUnique({
+    where: {
+      nursery_id_target_month: {
+        nursery_id: resolvedNurseryId,
+        target_month: targetMonth,
+      },
+    },
+    select: { status: true, published_at: true },
+  });
+
+  return schedule
+    ? { status: schedule.status as ShiftScheduleStatus, publishedAt: schedule.published_at }
+    : null;
+}
+
 export async function getShiftScheduleByMonth(
   targetMonth: string,
   nurseryId?: string,
