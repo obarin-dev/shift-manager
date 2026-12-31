@@ -63,7 +63,6 @@
 | 型 / 関数 | ファイル | 説明 |
 | --- | --- | --- |
 | `RosterCellAssignment` | `src/lib/mock-roster.ts` | クラス × 時間 × 職員 |
-| `buildMockRosterAssignments` | 同上 | 日付に応じたモック配置 |
 | `buildRosterHourlySlots` | 同上 | 7:00〜19:00 の時間行 |
 | `GET/PUT /api/roster?date=YYYY-MM-DD` | `src/app/api/roster/route.ts` | 日付単位の体制表データ保存/取得 |
 

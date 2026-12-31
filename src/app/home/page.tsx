@@ -1,14 +1,23 @@
 import { listCalendarEntries, getTodaySpecialEvents, toDateKey } from "@/lib/calendar-entry-db";
+import { isAdminOrManager } from "@/lib/auth-session";
 import { requireAuth } from "@/lib/page-auth";
 import { TodayScheduleHeader } from "@/components/home/today-schedule-header";
 import { AdminShell } from "@/components/layout/admin-shell";
+import {
+  getFirstIncompleteStep,
+  SetupIncompleteBanner,
+} from "@/components/nursery/setup-incomplete-banner";
 import { DailyRosterGrid } from "@/components/roster/daily-roster-grid";
 import { getPrimaryNurseryName } from "@/lib/nursery-db";
 
 export default async function HomePage() {
   const { account } = await requireAuth();
   const role = account.role;
-  const nurseryName = await getPrimaryNurseryName();
+  const [nurseryName, firstIncomplete] = await Promise.all([
+    getPrimaryNurseryName(),
+    // 案内が出せなくても、ホームの表示は止めない
+    isAdminOrManager(role) ? getFirstIncompleteStep().catch(() => null) : null,
+  ]);
   const todayLabel = new Date().toLocaleDateString("ja-JP", {
     year: "numeric",
     month: "long",
@@ -35,6 +44,7 @@ export default async function HomePage() {
       role={role}
       scrollPanelLayout
     >
+      {firstIncomplete ? <SetupIncompleteBanner step={firstIncomplete} /> : null}
       <TodayScheduleHeader
         actions={headerActions}
         dateLabel={todayLabel}

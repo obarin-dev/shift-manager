@@ -12,7 +12,7 @@ export default async function NurseryClassesPage() {
 
   return (
     <AdminShell
-      activeNav="nursery"
+      activeNav="classes"
       account={account}
       role={role}
       scrollPanelLayout
@@ -31,7 +31,7 @@ export default async function NurseryClassesPage() {
             <span className="app-header__chip">{account.roleLabel}</span>
           ) : null
         }
-        description="クラス・園児数・担当職員を管理します。配置基準は体制表作成で設定します。"
+        description="クラス・園児数・担当職員を管理します。配置基準は体制表で設定します。"
         eyebrow="園管理"
         title="クラス管理"
       />

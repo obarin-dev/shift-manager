@@ -37,7 +37,10 @@ test.describe("ログイン画面", () => {
     // toBeVisible() は「他の要素に覆われているか」を見ないため、
     // モーダルの裏にあっても通ってしまう。実際にクリックして
     // 操作可能であることまで確認する。
-    await page.getByRole("link", { name: /基本設定/ }).click();
+    await page
+      .getByRole("region", { name: "園管理メニュー" })
+      .getByRole("link", { name: /基本設定/ })
+      .click();
     await expect(page).toHaveURL(/\/nursery\/settings$/);
   });
 

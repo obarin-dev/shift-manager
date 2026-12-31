@@ -36,6 +36,8 @@ export function AppSidebar({
 }: AppSidebarProps) {
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
+  /** 狭い画面（860px 以下）でメニューを開いているか。最初は閉じておく */
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -54,9 +56,21 @@ export function AppSidebar({
     }
   };
 
+  const toggleMobileMenu = () => {
+    // 広い画面で畳んだまま幅が狭まっても、開いたときに項目名が見えるようにする
+    setIsCollapsed(false);
+    setIsMobileOpen((current) => !current);
+  };
+
   return (
     <aside
-      className={isCollapsed ? "app-sidebar is-collapsed" : "app-sidebar"}
+      className={[
+        "app-sidebar",
+        isCollapsed ? "is-collapsed" : "",
+        isMobileOpen ? "is-mobile-open" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       aria-label="サイドバー"
     >
       <div className="app-sidebar__brand">
@@ -83,6 +97,15 @@ export function AppSidebar({
               {"<"}
             </span>
           )}
+        </button>
+
+        <button
+          aria-expanded={isMobileOpen}
+          className="app-sidebar__mobile-toggle"
+          onClick={toggleMobileMenu}
+          type="button"
+        >
+          {isMobileOpen ? "メニューを閉じる" : "メニューを開く"}
         </button>
       </div>
 

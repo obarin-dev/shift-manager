@@ -19,8 +19,8 @@ export default async function ShiftsPage() {
             ) : null
           }
           description="職員の出勤希望は勤務表のセルに反映されます。「希望を反映」で上書きできます。"
-          eyebrow="勤務表"
-          title="勤務表作成"
+          eyebrow="毎月の仕事"
+          title="勤務表"
         />
       </div>
 

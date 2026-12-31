@@ -44,7 +44,7 @@ test.describe("体制表", () => {
   test("メニューから体制表を開ける", async ({ page }) => {
     await loginAs(page, "admin");
     await page.goto("/home");
-    await page.getByRole("link", { name: "体制表作成" }).click();
+    await page.getByRole("link", { name: "体制表", exact: true }).click();
 
     await expect(page).toHaveURL(/\/roster$/);
     await waitForSheet(page);

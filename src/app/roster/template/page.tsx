@@ -17,7 +17,7 @@ export default async function RosterTemplatePage() {
               ← 体制表に戻る
             </Link>
           }
-          description="毎日の体制表のベースになる時間帯と枠数を設定します。設定した内容は「シフト表から生成」ボタンで毎日の体制表に適用されます。"
+          description="毎日の体制表のベースになる時間帯と枠数を設定します。設定した内容は「勤務表から生成」ボタンで毎日の体制表に適用されます。"
           eyebrow="体制表"
           title="体制表テンプレート"
         />

@@ -217,11 +217,11 @@ export function OnboardingModal() {
             </div>
             <h2 className="onboarding-complete__title">初期設定が完了しました！</h2>
             <p className="onboarding-complete__desc">
-              さっそくシフト表の作成を始めましょう。
+              さっそく勤務表の作成を始めましょう。
             </p>
             <div className="onboarding-complete__actions">
               <a href="/shifts" className="primary-button">
-                シフト表を作成する →
+                勤務表を作成する →
               </a>
               <button
                 type="button"
