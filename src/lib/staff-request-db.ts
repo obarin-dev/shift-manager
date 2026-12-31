@@ -345,6 +345,9 @@ export async function updateStaffRequest(
         request_type: requestType,
         time_preference: input.time.trim(),
         memo: normalizeMemo(input.memo),
+        // 書き直しは出し直しとして扱う。古いままだと、勤務表の公開後に書き直した希望を
+        // 「公開後に届いた希望」として数えられない（updated_at は取り下げでも変わる）
+        created_at: new Date(),
       },
     });
     return toStaffRequestPayload(row);
