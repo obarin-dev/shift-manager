@@ -116,6 +116,51 @@ export async function countSubmittedRequests(nurseryId: string): Promise<number>
   });
 }
 
+/** "YYYY-MM" の翌月 1 日 0 時（UTC）。月の範囲を絞り込むときの上限に使う */
+function getNextMonthStart(targetMonth: string) {
+  const date = new Date(`${targetMonth}-01T00:00:00.000Z`);
+  date.setUTCMonth(date.getUTCMonth() + 1);
+  return date;
+}
+
+/** その月の希望を 1 件でも出した職員の人数 */
+export async function countStaffWithRequestsInMonth(
+  nurseryId: string,
+  targetMonth: string,
+): Promise<number> {
+  const rows = await prisma.staffRequest.groupBy({
+    by: ["staff_id"],
+    where: {
+      nursery_id: nurseryId,
+      request_date: {
+        gte: parseDateToDb(`${targetMonth}-01`),
+        lt: getNextMonthStart(targetMonth),
+      },
+    },
+  });
+  return rows.length;
+}
+
+/** その月の未反映の希望を数える。過ぎた日の希望はもう反映できないため含めない */
+export async function countSubmittedRequestsInMonth(
+  nurseryId: string,
+  targetMonth: string,
+  today: string,
+): Promise<number> {
+  const monthStart = `${targetMonth}-01`;
+
+  return prisma.staffRequest.count({
+    where: {
+      nursery_id: nurseryId,
+      status: "submitted",
+      request_date: {
+        gte: parseDateToDb(today > monthStart ? today : monthStart),
+        lt: getNextMonthStart(targetMonth),
+      },
+    },
+  });
+}
+
 export async function listStaffRequests(owner: StaffRequestOwner) {
   const todayBoundary = parseDateToDb(getTodayJst());
 

@@ -93,6 +93,7 @@ export const NurseryScalarFieldEnum = {
   weekly_closed_weekdays: 'weekly_closed_weekdays',
   close_on_public_holidays: 'close_on_public_holidays',
   holiday_settings_confirmed: 'holiday_settings_confirmed',
+  request_deadline_day: 'request_deadline_day',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const

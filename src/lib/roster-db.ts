@@ -58,6 +58,14 @@ export function normalizeRosterSheetPayload(
   };
 }
 
+export async function hasRosterSheet(dateKey: string, nurseryId?: string): Promise<boolean> {
+  const resolvedNurseryId = await resolveNurseryId(nurseryId);
+  const count = await prisma.rosterSheet.count({
+    where: { nursery_id: resolvedNurseryId, entry_date: parseDateToDb(dateKey) },
+  });
+  return count > 0;
+}
+
 export async function getRosterSheetByDate(
   dateKey: string,
   nurseryId?: string,

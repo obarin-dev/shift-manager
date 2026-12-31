@@ -376,6 +376,70 @@ input {
   text-decoration: underline;
 }
 
+.request-deadline {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.next-actions {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 24px;
+  background: #eff6ff;
+  padding: 16px 24px;
+}
+
+.next-actions__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
+.next-actions__copy {
+  display: grid;
+  gap: 4px;
+}
+
+.next-actions__copy .eyebrow,
+.next-actions__copy h2,
+.next-actions__copy p {
+  margin: 0;
+}
+
+.next-actions__copy h2 {
+  font-size: 1.25rem;
+}
+
+.next-actions__copy p:last-child {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.next-actions .primary-button {
+  text-decoration: none;
+}
+
+.next-actions__rest {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  border-top: 1px solid #bfdbfe;
+  padding: 10px 0 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.next-actions__rest a {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
 .onboarding-step-link {
   display: flex;
   flex-direction: column;

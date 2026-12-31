@@ -47,6 +47,8 @@ type MonthlyShiftGridProps = {
   nurseryName?: string;
   readOnly?: boolean;
   canPublish?: boolean;
+  /** 最初に開く月（"YYYY-MM"）。省略すると今月 */
+  initialMonth?: string;
   className?: string;
 };
 
@@ -54,6 +56,7 @@ export function MonthlyShiftGrid({
   nurseryName = "保育園",
   readOnly = false,
   canPublish = true,
+  initialMonth,
   className,
 }: MonthlyShiftGridProps) {
   const { staff: hookStaff, isLoading: isStaffLoading, error: staffError } = useStaffList({ enabled: !readOnly });
@@ -78,7 +81,7 @@ export function MonthlyShiftGrid({
   const classrooms = readOnly ? snapshotClassrooms : hookClassrooms;
   const shiftTypes = readOnly ? snapshotShiftTypes : hookShiftTypes;
   const holidaySettings = readOnly ? snapshotHolidaySettings : hookHolidaySettings;
-  const [targetMonth, setTargetMonth] = useState(() => getCurrentTargetMonth());
+  const [targetMonth, setTargetMonth] = useState(() => initialMonth ?? getCurrentTargetMonth());
   const {
     groups: staffRequestGroups,
     isLoading: isStaffRequestsLoading,

@@ -100,6 +100,10 @@ model Nursery {
    * 休日設定を一度でも保存したか（定休なしでも true になる）
    */
   holiday_settings_confirmed    Boolean         @default(false)
+  /**
+   * 翌月分の希望の締切日（毎月 ○ 日、1〜25）。null は「決めていない」
+   */
+  request_deadline_day          Int?
   created_at               DateTime        @default(now())
   updated_at               DateTime        @updatedAt
   classrooms               Classroom[]

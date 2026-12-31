@@ -53,6 +53,7 @@ erDiagram
 | extended_close_time | time | no | 延長保育の終了時間 |
 | weekly_closed_weekdays | int[] | yes | 毎週休園の曜日（0=日 … 6=土）。default `[]` |
 | close_on_public_holidays | boolean | yes | 国民の祝日を休園とする |
+| request_deadline_day | int | no | 翌月分の希望の締切日（毎月 ○ 日、1〜25）。null は「決めていない」 |
 | created_at | datetime | yes | 作成日時 |
 | updated_at | datetime | yes | 更新日時 |
 
